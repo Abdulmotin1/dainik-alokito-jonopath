@@ -1,4 +1,5 @@
 name: Deploy Daily Alokito Jonopath
+# Publish the website from the main branch.
 on:
   push:
     branches: ["main"]
