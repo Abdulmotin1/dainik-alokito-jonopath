@@ -1,0 +1,10 @@
+{
+  "name":"দৈনিক আলোকিত জনপথ সংবাদ প্রকাশ",
+  "short_name":"সংবাদ প্রকাশ",
+  "start_url":"./admin.html",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#f2f6f3",
+  "theme_color":"#087a3d",
+  "lang":"bn"
+}
