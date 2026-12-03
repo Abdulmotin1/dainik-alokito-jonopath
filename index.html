@@ -1,55 +1,84 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="দৈনিক আলোকিত জনপথ — সত্যের পথে, মানুষের পাশে। সারা বাংলাদেশের সংবাদ।">
-<meta name="theme-color" content="#075b32">
+<meta name="theme-color" content="#087a3d">
 <title>দৈনিক আলোকিত জনপথ | সত্যের পথে, মানুষের পাশে</title>
 <style>
-:root{--green:#075b32;--red:#d71920;--paper:#f4f6f4;--ink:#202820}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Noto Sans Bengali",sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}.top{background:var(--green);color:#fff;padding:7px max(4%,calc((100% - 1180px)/2));font-size:13px}.masthead{text-align:center;background:#fff;padding:22px 12px}.logo{font-size:clamp(27px,5vw,42px);font-weight:900;color:var(--red)}.logo span{color:#087b3b}.slogan{color:#555;margin-top:3px}.search{display:flex;justify-content:center;gap:5px;margin:12px auto 0}.search input{width:min(270px,65vw);padding:10px;border:1px solid #ccc;border-radius:4px}.search button{border:0;border-radius:4px;background:var(--red);color:white;padding:0 16px}.banner{min-height:155px;background:linear-gradient(110deg,#14532d,#65a30d,#b88737);display:grid;place-content:center;text-align:center;color:#fff;padding:18px}.banner h1{font-size:clamp(21px,4vw,30px);margin:0;text-shadow:1px 2px 4px #333}.banner p{margin:6px 0 0}.nav{background:var(--green);color:#fff;position:sticky;top:0;z-index:5}.menu{max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;justify-content:center}.menu a{padding:11px 12px;font-size:14px}.menu a:hover,.menu a:focus{background:var(--red)}.breaking{max-width:1200px;margin:15px auto 0;background:white;display:flex;align-items:center;overflow:hidden}.breaking strong{background:var(--red);color:#fff;padding:9px 13px;white-space:nowrap}.breaking span{padding:8px 12px}.container{max-width:1200px;margin:16px auto;padding:0 12px}.section-title{font-size:20px;color:var(--green);border-left:5px solid var(--red);border-bottom:1px solid #ddd;padding:7px 11px;margin:8px 0 14px}.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:18px}.panel{background:white;padding:14px;border-radius:5px;min-width:0}.welcome{padding:18px;background:#fff;border-radius:5px;margin-bottom:16px}.welcome h2{margin:0 0 6px;color:var(--green)}.categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.categories a{padding:9px 11px;background:#f2f7f3;border-left:3px solid var(--green)}.empty{border:1px dashed #b7c8bb;border-radius:5px;padding:22px;text-align:center;color:#58645a;background:#fbfdfb}.footer{background:#064526;color:white;text-align:center;padding:26px 10px;margin-top:25px}.footer p{margin:5px}.muted{color:#68736a;font-size:13px}@media(max-width:720px){.menu{justify-content:flex-start}.menu a{padding:9px 10px;font-size:13px}.layout{grid-template-columns:1fr}.breaking{font-size:13px}.banner{min-height:125px}}
+:root{--g:#087a3d;--gd:#04552b;--r:#df1725;--ink:#17231b;--paper:#f2f5f2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Noto Sans Bengali",sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}.topline{background:#073f24;color:#fff;padding:6px max(4%,calc((100% - 1200px)/2));font-size:13px;display:flex;justify-content:space-between}.mast{background:#fff;padding:15px 12px 18px;text-align:center;border-bottom:4px solid var(--r)}.brand{display:flex;justify-content:center;align-items:center;gap:14px}.brand svg{width:76px;height:76px;flex:none}.logo{font-weight:1000;font-size:clamp(29px,5vw,51px);line-height:1.2;letter-spacing:-1px;color:var(--r);text-shadow:1px 2px 0 #f3d7d7}.logo span{color:var(--g)}.slogan{font-size:15px;color:#4b5b50;margin-top:6px;font-weight:700}.search{display:flex;justify-content:center;gap:6px;margin:12px auto 0}.search input{width:min(300px,65vw);padding:9px 12px;border:1px solid #ccd5ce;border-radius:4px}.search button{border:0;border-radius:4px;background:var(--r);color:#fff;padding:8px 18px;font-weight:bold}.hero-banner{height:220px;position:relative;overflow:hidden;background:linear-gradient(180deg,#c5e6ee 0%,#e9f4df 60%,#8ebc76 61%,#4d8a43 100%);display:flex;align-items:center;justify-content:center}.hero-banner:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,50,25,.25),transparent 60%,rgba(0,50,25,.15))}.bridge-art{position:absolute;inset:0;width:100%;height:100%}.banner-copy{position:relative;z-index:1;text-align:center;color:white;text-shadow:0 2px 5px #143b24;background:rgba(0,65,32,.45);padding:10px 24px;border-radius:8px}.banner-copy h1{margin:0;font-size:clamp(23px,4vw,36px)}.banner-copy p{margin:2px 0 0}.nav{background:var(--g);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 3px 8px #0002}.menu{max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;justify-content:center}.menu a{padding:11px 12px;font-weight:bold;font-size:14px}.menu a:hover,.menu a:focus{background:var(--r)}.breaking{max-width:1200px;margin:14px auto 0;background:#fff;display:flex;align-items:center;overflow:hidden;border:1px solid #ead2d3}.breaking strong{background:var(--r);color:#fff;padding:8px 14px;white-space:nowrap}.ticker{padding:7px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.container{max-width:1200px;margin:16px auto;padding:0 12px}.welcome{background:#fff;border-left:5px solid var(--g);padding:12px 17px;margin-bottom:16px}.welcome h2{margin:0;color:var(--g);font-size:20px}.welcome p{margin:3px 0}.section-title{font-size:21px;color:var(--gd);border-left:5px solid var(--r);border-bottom:1px solid #dce4dd;padding:5px 11px;margin:8px 0 13px}.lead-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,1fr);gap:15px}.panel{background:#fff;padding:14px;border-radius:6px;min-width:0;box-shadow:0 2px 9px #173a2110}.slider{position:relative;min-height:315px;border-radius:5px;overflow:hidden;background:linear-gradient(130deg,#07552e,#239451);color:#fff;display:flex;align-items:end}.slide{display:none;width:100%;min-height:315px;padding:22px;background:linear-gradient(0deg,rgba(0,0,0,.8),rgba(0,0,0,.05)),linear-gradient(135deg,#0b6638,#5b9e65)}.slide.active{display:flex;flex-direction:column;justify-content:end}.slide:nth-child(2){background:linear-gradient(0deg,rgba(0,0,0,.8),rgba(0,0,0,.05)),linear-gradient(135deg,#9a272c,#e2a24c)}.slide:nth-child(3){background:linear-gradient(0deg,rgba(0,0,0,.8),rgba(0,0,0,.05)),linear-gradient(135deg,#155a85,#6db7ba)}.slide .tag{background:var(--r);padding:3px 9px;border-radius:3px;width:max-content;font-size:13px}.slide h2{font-size:clamp(22px,3vw,32px);line-height:1.35;margin:8px 0}.slide p{margin:0;color:#eee}.slider-controls{position:absolute;right:12px;top:12px;display:flex;gap:6px}.slider-controls button{border:0;background:#fff;color:#12452a;border-radius:50%;width:34px;height:34px;font-size:18px;cursor:pointer}.placeholder{background:#f4f8f4;border:1px dashed #b7c9bb;border-radius:5px;padding:15px;text-align:center;color:#526257}.side-news{display:grid;gap:10px}.mini{display:flex;gap:10px;padding-bottom:10px;border-bottom:1px solid #e4eae5}.mini:last-child{border:0}.thumb{width:92px;min-width:92px;height:68px;border-radius:4px;background:linear-gradient(135deg,#dceee0,#79b88b);display:grid;place-items:center;color:var(--gd);font-size:24px}.mini b{display:block;line-height:1.45}.muted{font-size:12px;color:#77847a}.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:16px;margin-top:16px}.latest-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.latest-item{padding:12px;background:#f7faf7;border:1px solid #e2eae3;border-radius:5px}.latest-item b{display:block}.categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.categories a{padding:9px 11px;color:white;font-weight:bold;border-radius:4px}.categories a:nth-child(10n+1){background:#087a3d}.categories a:nth-child(10n+2){background:#1767a2}.categories a:nth-child(10n+3){background:#c52b36}.categories a:nth-child(10n+4){background:#8a5a17}.categories a:nth-child(10n+5){background:#6b4a9c}.categories a:nth-child(10n+6){background:#087e83}.categories a:nth-child(10n+7){background:#b34d82}.categories a:nth-child(10n+8){background:#455a64}.categories a:nth-child(10n+9){background:#448b32}.categories a:nth-child(10n){background:#c07820}.cat-section{margin-top:20px}.cat-section .section-title{border-left-color:var(--cat)}.cat-section .placeholder{border-top:3px solid var(--cat)}.footer{background:#064526;color:#fff;text-align:center;padding:25px 10px;margin-top:25px}.footer h2{margin:0}.footer p{margin:4px}.footer small{color:#d8e8dc}
+@media(max-width:720px){.brand svg{width:56px;height:56px}.logo{font-size:clamp(25px,7vw,36px)}.hero-banner{height:165px}.menu{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}.menu a{padding:9px 11px;font-size:13px}.breaking{margin:10px 8px 0;font-size:13px}.lead-grid,.layout{grid-template-columns:1fr}.slider,.slide{min-height:245px}.latest-list{grid-template-columns:1fr}.container{padding:0 9px}.panel{padding:11px}.welcome{padding:11px}.categories{gap:6px}.categories a{font-size:13px;padding:8px}}
 </style>
 </head>
 <body>
-<div class="top">দৈনিক আলোকিত জনপথ <span style="float:right">সারা বাংলাদেশ</span></div>
-<header class="masthead">
-  <div class="logo">দৈনিক <span>আলোকিত জনপথ</span></div>
-  <div class="slogan">সত্যের পথে, মানুষের পাশে।</div>
-  <form class="search" action="https://www.google.com/search" method="get"><input name="q" aria-label="সংবাদ খুঁজুন" placeholder="সংবাদ খুঁজুন..." required><input type="hidden" name="sitesearch" value="Abdulmotin1.github.io/dainik-alokito-jonopath"><button type="submit">খুঁজুন</button></form>
+<div class="topline"><span>দৈনিক আলোকিত জনপথ</span><span>সারা বাংলাদেশের সংবাদ</span></div>
+<header class="mast">
+ <div class="brand">
+  <svg viewBox="0 0 100 100" role="img" aria-label="বাংলাদেশের মানচিত্র ও সূর্যের প্রতীক">
+   <circle cx="50" cy="50" r="46" fill="#e9f6eb" stroke="#087a3d" stroke-width="3"/>
+   <g stroke="#df1725" stroke-width="3" stroke-linecap="round"><path d="M50 7v12M50 81v12M7 50h12M81 50h12M19 19l9 9M72 72l9 9M81 19l-9 9M28 72l-9 9"/></g>
+   <circle cx="50" cy="50" r="19" fill="#df1725"/>
+   <path d="M39 31l8-5 7 4 1 8 8 4-3 8 5 7-8 6-2 10-9-3-5-8-9-4 3-9-4-7 6-5z" fill="#087a3d" stroke="#fff" stroke-width="1.5"/>
+  </svg>
+  <div><div class="logo">দৈনিক <span>আলোকিত জনপথ</span></div><div class="slogan">সত্যের পথে, মানুষের পাশে।</div></div>
+ </div>
+ <form class="search" action="https://www.google.com/search" method="get"><input name="q" aria-label="সংবাদ খুঁজুন" placeholder="সংবাদ খুঁজুন..." required><input type="hidden" name="sitesearch" value="abdulmotin1.github.io/dainik-alokito-jonopath"><button type="submit">খুঁজুন</button></form>
 </header>
-<section class="banner"><div><h1>বাংলার মানুষের কথা</h1><p>সারা বাংলাদেশের প্রতিদিনের সংবাদ</p></div></section>
+<section class="hero-banner" aria-label="ভৈরব মেঘনা সেতুর চিত্র">
+ <svg class="bridge-art" viewBox="0 0 1400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <circle cx="1120" cy="48" r="31" fill="#f9d45b"/>
+  <path d="M0 154 Q170 125 320 154 T640 150 T960 152 T1400 145 V250 H0Z" fill="#3d91a3"/>
+  <path d="M0 183 Q180 165 350 184 T700 182 T1050 184 T1400 178" fill="none" stroke="#c8eef0" stroke-width="4"/>
+  <path d="M0 126 L1400 126" stroke="#354b47" stroke-width="9"/>
+  <path d="M250 126 L250 35 L275 35 L275 126 M245 38 L280 38 M263 38 L263 126" stroke="#49534c" stroke-width="8" fill="none"/>
+  <path d="M850 126 L850 35 L875 35 L875 126 M845 38 L880 38 M863 38 L863 126" stroke="#49534c" stroke-width="8" fill="none"/>
+  <path d="M0 126 Q260 30 510 126 Q700 35 865 126 Q1100 35 1400 126" fill="none" stroke="#59665e" stroke-width="5"/>
+  <path d="M0 119 L1400 119" stroke="#e7e7df" stroke-width="5"/>
+  <path d="M0 126 L0 151 M1400 126 L1400 151" stroke="#4a5b52" stroke-width="10"/>
+  <g fill="#416c3c"><path d="M0 150l30-55 30 55zM55 150l35-68 35 68zM1240 151l34-63 34 63zM1310 151l35-70 35 70z"/></g>
+ </svg>
+ <div class="banner-copy"><h1>বাংলার মানুষের কথা</h1><p>সারা বাংলাদেশের প্রতিদিনের সংবাদ</p></div>
+</section>
 <nav class="nav" aria-label="প্রধান মেনু"><div class="menu">
 <a href="./">প্রচ্ছদ</a><a href="#জাতীয়">জাতীয়</a><a href="#আন্তর্জাতিক">আন্তর্জাতিক</a><a href="#রাজনীতি">রাজনীতি</a><a href="#সারাদেশ">সারাদেশ</a><a href="#অর্থনীতি">অর্থনীতি</a><a href="#খেলাধুলা">খেলাধুলা</a><a href="#বিনোদন">বিনোদন</a><a href="#প্রযুক্তি">প্রযুক্তি</a><a href="#শিক্ষা">শিক্ষা</a><a href="#স্বাস্থ্য">স্বাস্থ্য</a>
 </div></nav>
-<div class="breaking"><strong>ব্রেকিং নিউজ</strong><span>দৈনিক আলোকিত জনপথের সর্বশেষ সংবাদ জানতে আমাদের সঙ্গে থাকুন।</span></div>
+<div class="breaking"><strong>ব্রেকিং নিউজ</strong><div class="ticker">দৈনিক আলোকিত জনপথের সর্বশেষ সংবাদ জানতে আমাদের সঙ্গে থাকুন।</div></div>
 <main class="container">
 <section class="welcome"><h2>স্বাগতম</h2><p>দৈনিক আলোকিত জনপথে আপনাকে স্বাগতম। সত্যের পথে, মানুষের পাশে—সারা বাংলাদেশের খবর জানতে আমাদের সঙ্গে থাকুন।</p></section>
-<div class="layout">
-<section class="panel"><h2 class="section-title">সর্বশেষ সংবাদ</h2><div class="empty">এখনো কোনো সংবাদ প্রকাশ করা হয়নি।<br><span class="muted">সংবাদ প্রকাশের ব্যবস্থা পরবর্তী ধাপে যুক্ত করা যাবে।</span></div>
-<section id="জাতীয়" style="margin-top:20px"><h2 class="section-title">জাতীয়</h2><div class="empty">এই বিভাগে এখনো কোনো সংবাদ নেই।</div></section>
-<section id="আন্তর্জাতিক" style="margin-top:20px"><h2 class="section-title">আন্তর্জাতিক</h2><div class="empty">এই বিভাগে এখনো কোনো সংবাদ নেই।</div></section>
-<section id="রাজনীতি" style="margin-top:20px"><h2 class="section-title">রাজনীতি</h2><div class="empty">এই বিভাগে এখনো কোনো সংবাদ নেই।</div></section>
-<section id="সারাদেশ" style="margin-top:20px"><h2 class="section-title">সারাদেশ</h2><div class="empty">এই বিভাগে এখনো কোনো সংবাদ নেই।</div></section>
-<section id="অর্থনীতি" style="margin-top:20px"><h2 class="section-title">অর্থনীতি</h2><div class="empty">এই বিভাগে এখনো কোনো সংবাদ নেই।</div></section>
-<section id="খেলাধুলা" style="margin-top:20px"><h2 class="section-title">খেলাধুলা</h2><div class="empty">এই বিভাগে এখনো কোনো সংবাদ নেই।</div></section>
-<section id="বিনোদন" style="margin-top:20px"><h2 class="section-title">বিনোদন</h2><div class="empty">এই বিভাগে এখনো কোনো সংবাদ নেই।</div></section>
-<section id="প্রযুক্তি" style="margin-top:20px"><h2 class="section-title">প্রযুক্তি</h2><div class="empty">এই বিভাগে এখনো কোনো সংবাদ নেই।</div></section>
-<section id="শিক্ষা" style="margin-top:20px"><h2 class="section-title">শিক্ষা</h2><div class="empty">এই বিভাগে এখনো কোনো সংবাদ নেই।</div></section>
-<section id="স্বাস্থ্য" style="margin-top:20px"><h2 class="section-title">স্বাস্থ্য</h2><div class="empty">এই বিভাগে এখনো কোনো সংবাদ নেই।</div></section>
+<div class="lead-grid">
+<section class="panel"><h2 class="section-title">প্রধান সংবাদ</h2>
+ <div class="slider" id="leadSlider">
+  <article class="slide active"><span class="tag">প্রধান সংবাদ</span><h2>আপনার সংবাদমাধ্যম, আপনার জনপথ</h2><p>গুরুত্বপূর্ণ সংবাদ প্রকাশিত হলে এখানে প্রধান শিরোনাম দেখা যাবে।</p></article>
+  <article class="slide"><span class="tag">সারাদেশ</span><h2>দেশের নানা প্রান্তের খবর এক জায়গায়</h2><p>নতুন সংবাদ যুক্ত হলে এই স্লাইডারে তুলে ধরা যাবে।</p></article>
+  <article class="slide"><span class="tag">সর্বশেষ</span><h2>সত্যের পথে, মানুষের পাশে</h2><p>দৈনিক আলোকিত জনপথের সংবাদ বিভাগে স্বাগতম।</p></article>
+  <div class="slider-controls"><button type="button" aria-label="আগের সংবাদ" onclick="moveSlide(-1)">‹</button><button type="button" aria-label="পরের সংবাদ" onclick="moveSlide(1)">›</button></div>
+ </div>
 </section>
-<aside class="panel"><h2 class="section-title">আমাদের বিভাগ</h2><div class="categories">
-<a href="#জাতীয়">জাতীয় সংবাদ</a>
-<a href="#আন্তর্জাতিক">আন্তর্জাতিক সংবাদ</a>
-<a href="#রাজনীতি">রাজনীতি সংবাদ</a>
-<a href="#সারাদেশ">সারাদেশ সংবাদ</a>
-<a href="#অর্থনীতি">অর্থনীতি সংবাদ</a>
-<a href="#খেলাধুলা">খেলাধুলা সংবাদ</a>
-<a href="#বিনোদন">বিনোদন সংবাদ</a>
-<a href="#প্রযুক্তি">প্রযুক্তি সংবাদ</a>
-<a href="#শিক্ষা">শিক্ষা সংবাদ</a>
-<a href="#স্বাস্থ্য">স্বাস্থ্য সংবাদ</a>
+<aside class="panel"><h2 class="section-title">বিশেষ সংবাদ</h2><div class="side-news">
+ <div class="mini"><div class="thumb">📰</div><div><b>গুরুত্বপূর্ণ খবর এখানে প্রকাশিত হবে</b><span class="muted">সংবাদ আপডেট</span></div></div>
+ <div class="mini"><div class="thumb">🇧🇩</div><div><b>জাতীয় ও স্থানীয় সংবাদ একসঙ্গে</b><span class="muted">সংবাদ আপডেট</span></div></div>
+ <div class="mini"><div class="thumb">☀</div><div><b>সত্যের পথে, মানুষের পাশে</b><span class="muted">দৈনিক আলোকিত জনপথ</span></div></div>
+</div></aside>
+</div>
+<div class="layout">
+<section class="panel"><h2 class="section-title">সর্বশেষ সংবাদ</h2><div class="latest-list">
+<div class="latest-item"><b>এখানে সর্বশেষ প্রকাশিত সংবাদ দেখানো হবে</b><span class="muted">নতুন সংবাদ যুক্ত হলে আপডেট হবে</span></div>
+<div class="latest-item"><b>দেশের গুরুত্বপূর্ণ খবরের আপডেট</b><span class="muted">সংবাদ বিভাগ</span></div>
+<div class="latest-item"><b>শিক্ষা, স্বাস্থ্য ও প্রযুক্তির খবর</b><span class="muted">সংবাদ বিভাগ</span></div>
+<div class="latest-item"><b>খেলাধুলা, বিনোদন ও অর্থনীতির খবর</b><span class="muted">সংবাদ বিভাগ</span></div>
+</div>
+<section class="cat-section" id="জাতীয়" style="--cat:#087a3d"><h2 class="section-title">জাতীয়</h2><div class="placeholder">জাতীয় বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="আন্তর্জাতিক" style="--cat:#1767a2"><h2 class="section-title">আন্তর্জাতিক</h2><div class="placeholder">আন্তর্জাতিক বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="রাজনীতি" style="--cat:#c52b36"><h2 class="section-title">রাজনীতি</h2><div class="placeholder">রাজনীতি বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="সারাদেশ" style="--cat:#8a5a17"><h2 class="section-title">সারাদেশ</h2><div class="placeholder">সারাদেশ বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="অর্থনীতি" style="--cat:#6b4a9c"><h2 class="section-title">অর্থনীতি</h2><div class="placeholder">অর্থনীতি বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="খেলাধুলা" style="--cat:#087e83"><h2 class="section-title">খেলাধুলা</h2><div class="placeholder">খেলাধুলা বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="বিনোদন" style="--cat:#b34d82"><h2 class="section-title">বিনোদন</h2><div class="placeholder">বিনোদন বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="প্রযুক্তি" style="--cat:#455a64"><h2 class="section-title">প্রযুক্তি</h2><div class="placeholder">প্রযুক্তি বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="শিক্ষা" style="--cat:#448b32"><h2 class="section-title">শিক্ষা</h2><div class="placeholder">শিক্ষা বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="স্বাস্থ্য" style="--cat:#c07820"><h2 class="section-title">স্বাস্থ্য</h2><div class="placeholder">স্বাস্থ্য বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section>
+</section>
+<aside class="panel"><h2 class="section-title">সংবাদ বিভাগ</h2><div class="categories">
+<a href="#জাতীয়">জাতীয়</a><a href="#আন্তর্জাতিক">আন্তর্জাতিক</a><a href="#রাজনীতি">রাজনীতি</a><a href="#সারাদেশ">সারাদেশ</a><a href="#অর্থনীতি">অর্থনীতি</a><a href="#খেলাধুলা">খেলাধুলা</a><a href="#বিনোদন">বিনোদন</a><a href="#প্রযুক্তি">প্রযুক্তি</a><a href="#শিক্ষা">শিক্ষা</a><a href="#স্বাস্থ্য">স্বাস্থ্য</a>
 </div></aside>
 </div></main>
-<footer class="footer"><h2>দৈনিক আলোকিত জনপথ</h2><p>সত্যের পথে, মানুষের পাশে।</p><p>পরিচিতি: সারা বাংলাদেশ</p><p>© দৈনিক আলোকিত জনপথ — সর্বস্বত্ব সংরক্ষিত</p></footer>
+<footer class="footer"><h2>দৈনিক আলোকিত জনপথ</h2><p>সত্যের পথে, মানুষের পাশে।</p><p>পরিচিতি: সারা বাংলাদেশ</p><small>© দৈনিক আলোকিত জনপথ — সর্বস্বত্ব সংরক্ষিত</small></footer>
+<script>
+let currentSlide=0;const slides=document.querySelectorAll('.slide');
+function showSlide(n){slides[currentSlide].classList.remove('active');currentSlide=(n+slides.length)%slides.length;slides[currentSlide].classList.add('active')}
+function moveSlide(step){showSlide(currentSlide+step)}
+setInterval(()=>showSlide(currentSlide+1),6500);
+</script>
 </body></html>
