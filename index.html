@@ -204,6 +204,15 @@ body{background:#fff;color:#171717;font-family:Georgia,"Noto Serif Bengali","Sol
  .container{padding:0 10px}
 }
 
+
+/* Monthly company advertisements */
+.ad-slot{display:none;margin:14px auto;padding:10px;background:#fff;border:1px solid #e3e3e3;text-align:center;max-width:1180px}
+.ad-slot.has-ad{display:block}
+.ad-slot:before{content:"বিজ্ঞাপন";display:block;text-align:left;color:#777;font:12px Arial,sans-serif;margin:0 0 6px}
+.ad-slot a{display:block}
+.ad-slot img{display:block;width:100%;max-height:220px;object-fit:contain;margin:auto}
+.ad-slot.sidebar-ad img{max-height:300px}
+.ad-slot.footer-ad{max-width:900px}
 </style>
 </head>
 <body>
@@ -223,6 +232,7 @@ body{background:#fff;color:#171717;font-family:Georgia,"Noto Serif Bengali","Sol
   <span id="bdLocal">বাংলাদেশ সময়: ঢাকা (UTC+৬)</span>
   <span class="clock" id="liveClock">লাইভ ঘড়ি লোড হচ্ছে...</span>
  </div>
+<div id="ad-header" class="ad-slot header-ad" aria-label="বিজ্ঞাপন"></div>
 </div>
 <nav class="nav" aria-label="প্রধান মেনু"><div class="menu">
 <a href="./">প্রচ্ছদ</a><a href="#জাতীয়">জাতীয়</a><a href="#আন্তর্জাতিক">আন্তর্জাতিক</a><a href="#রাজনীতি">রাজনীতি</a><a href="#সারাদেশ">সারাদেশ</a><a href="#অর্থনীতি">অর্থনীতি</a><a href="#খেলাধুলা">খেলাধুলা</a><a href="#বিনোদন">বিনোদন</a><a href="#প্রযুক্তি">প্রযুক্তি</a><a href="#শিক্ষা">শিক্ষা</a><a href="#স্বাস্থ্য">স্বাস্থ্য</a>
@@ -252,12 +262,13 @@ body{background:#fff;color:#171717;font-family:Georgia,"Noto Serif Bengali","Sol
 <div class="latest-item"><b>শিক্ষা, স্বাস্থ্য ও প্রযুক্তির সংবাদ</b><span class="muted">সংবাদ বিভাগ</span></div>
 <div class="latest-item"><b>খেলাধুলা, বিনোদন ও অর্থনীতির সংবাদ</b><span class="muted">সংবাদ বিভাগ</span></div>
 </div>
-<section class="cat-section" id="জাতীয়" style="--cat:#087a3d"><h2 class="section-title">জাতীয়</h2><div class="placeholder">জাতীয় বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="আন্তর্জাতিক" style="--cat:#1767a2"><h2 class="section-title">আন্তর্জাতিক</h2><div class="placeholder">আন্তর্জাতিক বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="রাজনীতি" style="--cat:#c52b36"><h2 class="section-title">রাজনীতি</h2><div class="placeholder">রাজনীতি বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="সারাদেশ" style="--cat:#8a5a17"><h2 class="section-title">সারাদেশ</h2><div class="placeholder">সারাদেশ বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="অর্থনীতি" style="--cat:#6b4a9c"><h2 class="section-title">অর্থনীতি</h2><div class="placeholder">অর্থনীতি বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="খেলাধুলা" style="--cat:#087e83"><h2 class="section-title">খেলাধুলা</h2><div class="placeholder">খেলাধুলা বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="বিনোদন" style="--cat:#b34d82"><h2 class="section-title">বিনোদন</h2><div class="placeholder">বিনোদন বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="প্রযুক্তি" style="--cat:#455a64"><h2 class="section-title">প্রযুক্তি</h2><div class="placeholder">প্রযুক্তি বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="শিক্ষা" style="--cat:#448b32"><h2 class="section-title">শিক্ষা</h2><div class="placeholder">শিক্ষা বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="স্বাস্থ্য" style="--cat:#c07820"><h2 class="section-title">স্বাস্থ্য</h2><div class="placeholder">স্বাস্থ্য বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section>
+<section class="cat-section" id="জাতীয়" style="--cat:#087a3d"><h2 class="section-title">জাতীয়</h2><div class="placeholder">জাতীয় বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><div id="ad-inline" class="ad-slot inline-ad" aria-label="বিজ্ঞাপন"></div><section class="cat-section" id="আন্তর্জাতিক" style="--cat:#1767a2"><h2 class="section-title">আন্তর্জাতিক</h2><div class="placeholder">আন্তর্জাতিক বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="রাজনীতি" style="--cat:#c52b36"><h2 class="section-title">রাজনীতি</h2><div class="placeholder">রাজনীতি বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="সারাদেশ" style="--cat:#8a5a17"><h2 class="section-title">সারাদেশ</h2><div class="placeholder">সারাদেশ বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="অর্থনীতি" style="--cat:#6b4a9c"><h2 class="section-title">অর্থনীতি</h2><div class="placeholder">অর্থনীতি বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="খেলাধুলা" style="--cat:#087e83"><h2 class="section-title">খেলাধুলা</h2><div class="placeholder">খেলাধুলা বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="বিনোদন" style="--cat:#b34d82"><h2 class="section-title">বিনোদন</h2><div class="placeholder">বিনোদন বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="প্রযুক্তি" style="--cat:#455a64"><h2 class="section-title">প্রযুক্তি</h2><div class="placeholder">প্রযুক্তি বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="শিক্ষা" style="--cat:#448b32"><h2 class="section-title">শিক্ষা</h2><div class="placeholder">শিক্ষা বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section><section class="cat-section" id="স্বাস্থ্য" style="--cat:#c07820"><h2 class="section-title">স্বাস্থ্য</h2><div class="placeholder">স্বাস্থ্য বিভাগে সংবাদ প্রকাশিত হলে এখানে দেখা যাবে।</div></section>
 </section>
 <aside class="panel"><h2 class="section-title">সংবাদ বিভাগ</h2><div class="categories">
 <a href="#জাতীয়">জাতীয়</a><a href="#আন্তর্জাতিক">আন্তর্জাতিক</a><a href="#রাজনীতি">রাজনীতি</a><a href="#সারাদেশ">সারাদেশ</a><a href="#অর্থনীতি">অর্থনীতি</a><a href="#খেলাধুলা">খেলাধুলা</a><a href="#বিনোদন">বিনোদন</a><a href="#প্রযুক্তি">প্রযুক্তি</a><a href="#শিক্ষা">শিক্ষা</a><a href="#স্বাস্থ্য">স্বাস্থ্য</a>
-</div></aside>
+</div><div id="ad-sidebar" class="ad-slot sidebar-ad" aria-label="বিজ্ঞাপন"></div></aside>
 </div></main>
+<div id="ad-footer" class="ad-slot footer-ad" aria-label="বিজ্ঞাপন"></div>
 <footer class="footer"><h2>দৈনিক আলোকিত জনপথ</h2><p>সত্যের পথে, জনতার সাথে।</p><p>পরিচিতি: সারা বাংলাদেশ</p><small>© দৈনিক আলোকিত জনপথ — সর্বস্বত্ব সংরক্ষিত</small></footer>
 <script>
 let currentSlide=0;const slides=document.querySelectorAll('.slide');
@@ -300,6 +311,27 @@ function updateBanglaClock(){
 }
 updateBanglaClock();
 window.setInterval(updateBanglaClock,1000);
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+ const client=window.supabase.createClient("https://fltgxtxfkpckxjxhrgkx.supabase.co","sb_publishable_gCjjPAN5d0CdxbtbGQv_RA_AN3GvYfN");
+ const today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Dhaka"});
+ const slots={header:"ad-header",sidebar:"ad-sidebar",inline:"ad-inline",footer:"ad-footer"};
+ function showAd(slot,ad){
+  const box=document.getElementById(slots[slot]);if(!box)return;
+  const link=document.createElement("a");link.href=ad.target_url;link.target="_blank";link.rel="noopener noreferrer sponsored";link.setAttribute("aria-label",ad.company_name+" বিজ্ঞাপন");
+  const img=document.createElement("img");img.src=ad.image_url;img.alt=ad.company_name+" বিজ্ঞাপন";img.loading="lazy";
+  link.appendChild(img);box.replaceChildren(link);box.classList.add("has-ad");
+ }
+ client.from("advertisements").select("id,company_name,image_url,target_url,placement,start_date,end_date,is_active").eq("is_active",true).lte("start_date",today).gte("end_date",today).then(({data,error})=>{
+  if(error||!data)return;
+  const chosen={};data.forEach(ad=>{if(!chosen[ad.placement])chosen[ad.placement]=ad});
+  Object.keys(chosen).forEach(slot=>showAd(slot,chosen[slot]));
+ });
+})();
 </script>
 
 </body></html>

@@ -9,7 +9,27 @@
 <section class="hidden" id="app">
 <div class="card"><div class="row"><h1 class="h" style="margin:0">নতুন সংবাদ প্রকাশ</h1><button class="light" id="logout" style="flex:0 0 auto">লগআউট</button></div><div id="appMsg" class="msg hidden"></div>
 <form id="newsForm"><input id="postId" type="hidden"><label>সংবাদের শিরোনাম *</label><input id="title" maxlength="180" required placeholder="সংবাদের শিরোনাম লিখুন"><label>সংবাদ বিভাগ *</label><select id="category" required><option value="">বিভাগ নির্বাচন করুন</option><option>জাতীয়</option><option>আন্তর্জাতিক</option><option>রাজনীতি</option><option>সারাদেশ</option><option>অর্থনীতি</option><option>খেলাধুলা</option><option>বিনোদন</option><option>প্রযুক্তি</option><option>শিক্ষা</option><option>স্বাস্থ্য</option></select><label>সংক্ষিপ্ত বিবরণ</label><textarea id="summary" rows="3" style="min-height:85px" placeholder="সংবাদের সংক্ষিপ্ত পরিচিতি"></textarea><label>সম্পূর্ণ সংবাদ *</label><textarea id="content" required placeholder="এখানে বিস্তারিত সংবাদ লিখুন..."></textarea><label>সংবাদের ছবি (ঐচ্ছিক)</label><input id="photo" type="file" accept="image/*" capture="environment"><img id="preview" class="photo-preview hidden" alt="ছবির নমুনা"><div class="row" style="margin-top:16px"><button type="submit" id="publishBtn">প্রকাশ করুন</button><button type="button" class="light" id="draftBtn">খসড়া হিসেবে রাখুন</button><button type="button" class="light hidden" id="cancelEdit">বাতিল</button></div></form></div>
-<div class="card"><h2 class="h">আপনার প্রকাশিত সংবাদ</h2><div id="newsList">লোড হচ্ছে...</div></div></section>
+<div class="card"><h2 class="h">আপনার প্রকাশিত সংবাদ</h2><div id="newsList">লোড হচ্ছে...</div></div>
+<div class="card" id="adsCard">
+<h2 class="h">মাসিক চুক্তির বিজ্ঞাপন ব্যবস্থাপনা</h2>
+<p class="muted">প্রতিটি বিজ্ঞাপন এক মাসের চুক্তিতে চালু হবে। মেয়াদ শেষ হলে ওয়েবসাইটে আর দেখা যাবে না।</p>
+<form id="adForm">
+<input id="adId" type="hidden">
+<label>কোম্পানির নাম *</label><input id="adCompany" required maxlength="120" placeholder="যেমন: কোম্পানির নাম">
+<label>বিজ্ঞাপনের ছবি *</label><input id="adImage" type="file" accept="image/*">
+<img id="adPreview" class="photo-preview hidden" alt="বিজ্ঞাপনের নমুনা">
+<label>ছবির সরাসরি লিংক (ছবি আপলোড না করলে)</label><input id="adImageUrl" type="url" placeholder="https://example.com/banner.jpg">
+<label>কোম্পানির ওয়েবসাইট / বিজ্ঞাপনে ক্লিকের লিংক *</label><input id="adTarget" type="url" required placeholder="https://example.com">
+<label>বিজ্ঞাপন কোথায় দেখাবেন *</label>
+<select id="adPlacement" required><option value="header">হেডারের নিচে</option><option value="sidebar">পাশের অংশে</option><option value="inline">সংবাদের বিভাগের মাঝে</option><option value="footer">পেজের নিচে</option></select>
+<div class="row"><div><label>চুক্তি শুরুর তারিখ *</label><input id="adStart" type="date" required></div><div><label>চুক্তি শেষের তারিখ *</label><input id="adEnd" type="date" required></div></div>
+<label><input id="adActive" type="checkbox" checked style="width:auto"> বিজ্ঞাপন চালু রাখুন</label>
+<div class="row" style="margin-top:15px"><button type="submit" id="adSave">বিজ্ঞাপন সংরক্ষণ করুন</button><button type="button" class="light" id="adCancel">নতুন বিজ্ঞাপন</button></div>
+<div id="adMsg" class="msg hidden"></div>
+</form>
+</div>
+<div class="card"><h2 class="h">চুক্তিবদ্ধ বিজ্ঞাপনসমূহ</h2><div id="adList">লোড হচ্ছে...</div></div>
+</section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -36,4 +56,24 @@ async function showApp(){try{if(!(await isAdmin())){const {error:claimError}=awa
 $("logout").onclick=async()=>{await db.auth.signOut();app.classList.add("hidden");loginCard.classList.remove("hidden")};
 db.auth.getSession().then(({data})=>{if(data.session)showApp()});
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const todayLocal=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+ function plusMonth(s){const d=new Date(s+"T12:00:00");const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+1);const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return d.toISOString().slice(0,10)}
+ function adMsg(t,err){const el=$("adMsg");el.textContent=t;el.classList.remove("hidden","error");if(err)el.classList.add("error")}
+ function safeUrl(v){try{const u=new URL(v);return u.protocol==="https:"||u.protocol==="http:"}catch(e){return false}}
+ function resetAd(){ $("adForm").reset();$("adId").value="";$("adStart").value=todayLocal();$("adEnd").value=plusMonth($("adStart").value);$("adPreview").classList.add("hidden");$("adSave").textContent="বিজ্ঞাপন সংরক্ষণ করুন"; }
+ $("adStart").addEventListener("change",()=>{$("adEnd").value=plusMonth($("adStart").value)});
+ $("adCancel").onclick=resetAd;
+ $("adImage").onchange=()=>{const f=$("adImage").files[0];if(!f){$("adPreview").classList.add("hidden");return}if(f.size>8*1024*1024){adMsg("ছবির আকার ৮ MB-এর কম হতে হবে।",true);$("adImage").value="";return}$("adPreview").src=URL.createObjectURL(f);$("adPreview").classList.remove("hidden")};
+ function placementName(p){return ({header:"হেডারের নিচে",sidebar:"পাশের অংশে",inline:"সংবাদের বিভাগের মাঝে",footer:"পেজের নিচে"})[p]||p}
+ async function loadAds(){const box=$("adList");const {data,error}=await db.from("advertisements").select("*").order("created_at",{ascending:false});if(error){box.textContent="বিজ্ঞাপন টেবিল সেটআপ করা হয়নি। SQL সেটআপ ফাইলের নির্দেশনা অনুসরণ করুন। ("+error.message+")";return}if(!data.length){box.textContent="এখনো কোনো বিজ্ঞাপন যোগ করা হয়নি।";return}box.replaceChildren();data.forEach(a=>{const item=document.createElement("div");item.className="news";const title=document.createElement("b");title.textContent=a.company_name;const meta=document.createElement("small");meta.textContent=placementName(a.placement)+" • "+a.start_date+" থেকে "+a.end_date+" • "+(a.is_active?"চালু":"বন্ধ");const actions=document.createElement("div");actions.className="news-actions";const edit=document.createElement("button");edit.className="light";edit.textContent="সম্পাদনা";edit.onclick=()=>editAd(a);const toggle=document.createElement("button");toggle.className="light";toggle.textContent=a.is_active?"বন্ধ করুন":"চালু করুন";toggle.onclick=async()=>{const {error}=await db.from("advertisements").update({is_active:!a.is_active}).eq("id",a.id);if(error){adMsg(error.message,true);return}loadAds()};const del=document.createElement("button");del.className="red";del.textContent="মুছুন";del.onclick=async()=>{if(!confirm("এই বিজ্ঞাপনটি মুছে ফেলবেন?"))return;const {error}=await db.from("advertisements").delete().eq("id",a.id);if(error){adMsg(error.message,true);return}loadAds()};actions.append(edit,toggle,del);item.append(title,meta,actions);box.append(item)})}
+ function editAd(a){$("adId").value=a.id;$("adCompany").value=a.company_name;$("adImageUrl").value=a.image_url;$("adTarget").value=a.target_url;$("adPlacement").value=a.placement;$("adStart").value=a.start_date;$("adEnd").value=a.end_date;$("adActive").checked=a.is_active;$("adPreview").src=a.image_url;$("adPreview").classList.remove("hidden");$("adSave").textContent="বিজ্ঞাপন পরিবর্তন সংরক্ষণ";window.scrollTo({top:$("adsCard").offsetTop-10,behavior:"smooth"})}
+ $("adForm").onsubmit=async e=>{e.preventDefault();const company=$("adCompany").value.trim(),target=$("adTarget").value.trim(),start=$("adStart").value,end=$("adEnd").value;if(!safeUrl(target)){adMsg("সঠিক http বা https ওয়েবসাইট লিংক দিন।",true);return}if(!start||!end||end<=start){adMsg("চুক্তির শেষের তারিখ শুরুর তারিখের পরে হতে হবে।",true);return}const btn=$("adSave");btn.disabled=true;btn.textContent="সংরক্ষণ হচ্ছে...";try{let image=$("adImageUrl").value.trim();const file=$("adImage").files[0];if(file){const {data:{user}}=await db.auth.getUser();const path=user.id+"/ad-"+Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const {error:up}=await db.storage.from("news-images").upload(path,file,{upsert:false,contentType:file.type});if(up)throw up;image=db.storage.from("news-images").getPublicUrl(path).data.publicUrl}if(!safeUrl(image))throw new Error("বিজ্ঞাপনের ছবি আপলোড করুন অথবা ছবির সঠিক https লিংক দিন।");const row={company_name:company,image_url:image,target_url:target,placement:$("adPlacement").value,start_date:start,end_date:end,is_active:$("adActive").checked};const id=$("adId").value;const result=id?await db.from("advertisements").update(row).eq("id",id):await db.from("advertisements").insert({...row,created_by:(await db.auth.getUser()).data.user.id});if(result.error)throw result.error;adMsg("বিজ্ঞাপন সংরক্ষণ হয়েছে।");resetAd();await loadAds()}catch(err){adMsg(err.message||"বিজ্ঞাপন সংরক্ষণ করা যায়নি।",true)}finally{btn.disabled=false;btn.textContent=$("adId").value?"বিজ্ঞাপন পরিবর্তন সংরক্ষণ":"বিজ্ঞাপন সংরক্ষণ করুন"}};
+ resetAd();
+ window.loadAdvertisementAdmin=loadAds;
+})();
+</script>
 </script></body></html>
