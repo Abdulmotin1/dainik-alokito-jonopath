@@ -30,7 +30,7 @@
 </style>
 </head>
 <body>
-<div class="topline"><span>দৈনিক আলোকিত জনপথ</span><div class="live-info" aria-label="বাংলা তারিখ, ইংরেজি তারিখ, বাংলাদেশ স্থানীয় সময় ও লাইভ ঘড়ি"><span id="banglaDate">বাংলা মাস, তারিখ ও সাল লোড হচ্ছে...</span><span id="englishDate">ইংরেজি তারিখ লোড হচ্ছে...</span><span id="bdLocal">বাংলাদেশের স্থানীয় সময়: ঢাকা (UTC+৬)</span><span class="clock" id="liveClock">লাইভ ঘড়ি লোড হচ্ছে...</span></div></div>
+<div class="topline"><span>দৈনিক আলোকিত জনপথ</span><div class="live-info" aria-label="বাংলা মাসের নাম, বাংলা তারিখ ও সাল, ইংরেজি মাসের নাম, ইংরেজি তারিখ ও সাল, বাংলাদেশ স্থানীয় সময় ও লাইভ ঘড়ি"><span id="banglaDate">বাংলা মাস, তারিখ ও সাল লোড হচ্ছে...</span><span id="englishDate">ইংরেজি তারিখ লোড হচ্ছে...</span><span id="bdLocal">বাংলাদেশের স্থানীয় সময়: ঢাকা (UTC+৬)</span><span class="clock" id="liveClock">লাইভ ঘড়ি লোড হচ্ছে...</span></div></div>
 <header class="mast">
  <div class="brand">
   <svg viewBox="0 0 100 100" role="img" aria-label="বাংলাদেশের মানচিত্র ও সূর্যের প্রতীক">
@@ -164,12 +164,16 @@ function updateBanglaClock(){
  const local=document.getElementById('bdLocal');
  const clock=document.getElementById('liveClock');
  try {
-  if(b) b.textContent='বাংলা তারিখ: '+new Intl.DateTimeFormat('bn-BD-u-ca-beng',{timeZone:zone,day:'numeric',month:'long',year:'numeric'}).format(now);
+  const banglaParts=new Intl.DateTimeFormat('bn-BD-u-ca-beng',{timeZone:zone,day:'numeric',month:'long',year:'numeric'}).formatToParts(now);
+  const get=(parts,type)=>{const item=parts.find(p=>p.type===type);return item?item.value:''};
+  if(b) b.textContent='বাংলা মাস: '+get(banglaParts,'month')+' | বাংলা তারিখ: '+get(banglaParts,'day')+' | বাংলা সাল: '+get(banglaParts,'year');
  } catch(err) {
   if(b) b.textContent='বাংলা তারিখ: '+new Intl.DateTimeFormat('bn-BD',{timeZone:zone,day:'numeric',month:'long',year:'numeric'}).format(now);
  }
  try {
-  if(e) e.textContent='ইংরেজি তারিখ: '+new Intl.DateTimeFormat('en-GB',{timeZone:zone,weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(now);
+  const englishParts=new Intl.DateTimeFormat('en-GB',{timeZone:zone,weekday:'long',day:'2-digit',month:'long',year:'numeric'}).formatToParts(now);
+  const getEnglish=(type)=>{const item=englishParts.find(p=>p.type===type);return item?item.value:''};
+  if(e) e.textContent='ইংরেজি মাস: '+getEnglish('month')+' | ইংরেজি তারিখ: '+getEnglish('day')+' | দিন: '+getEnglish('weekday')+' | ইংরেজি সাল: '+getEnglish('year');
  } catch(err) { if(e) e.textContent='ইংরেজি তারিখ দেখানো যাচ্ছে না'; }
  if(local) local.textContent='বাংলাদেশের স্থানীয় সময়: ঢাকা (UTC+৬)';
  try {
