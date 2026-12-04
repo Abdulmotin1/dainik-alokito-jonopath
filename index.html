@@ -372,7 +372,7 @@ window.setInterval(updateBanglaClock,1000);
 .article-card h2{font-size:21px;line-height:1.55;margin:0 0 7px}
 .article-card p{margin:7px 0;color:#444}
 .article-meta{font-size:13px;color:#777;margin:5px 0 10px}
-.article-photo{display:block;width:100%;max-height:420px;object-fit:contain;background:#f5f5f5;margin:12px 0}
+.article-photo{display:block;width:100%;max-height:420px;object-fit:contain;background:#f5f5f5;margin:12px 0}.image-caption{font-size:14px;color:#666;text-align:center;margin:-5px 0 12px;line-height:1.6}
 .share-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px;padding-top:10px;border-top:1px solid #eee}
 .share-row a,.share-row button{display:inline-block;border:0;border-radius:4px;padding:8px 12px;font:700 13px Arial,sans-serif;color:#fff;cursor:pointer;text-decoration:none}
 .share-fb{background:#1877f2}.share-wa{background:#168b4b}.share-tg{background:#229ed9}.share-copy{background:#555}.share-native{background:#a90019}
@@ -423,7 +423,7 @@ window.setInterval(updateBanglaClock,1000);
   const article=document.createElement("article");article.className="article-card";
   article.innerHTML='<div class="article-meta">'+esc(p.category||"সংবাদ")+' • '+esc(p.published_at?new Date(p.published_at).toLocaleDateString("bn-BD",{timeZone:"Asia/Dhaka"}):"")+'</div>'+
    '<h2><a href="'+esc(urlFor(p))+'">'+esc(p.title)+'</a></h2>'+
-   (p.image_url?'<a href="'+esc(urlFor(p))+'"><img class="article-photo" loading="lazy" src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'"></a>':'')+
+   (p.image_url?'<a href="'+esc(urlFor(p))+'"><img class="article-photo" loading="lazy" src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'"></a>'+(p.image_caption?'<div class="image-caption">'+esc(p.image_caption)+'</div>':''):'')+
    '<p>'+esc(p.summary||"")+'</p>'+reporterMarkup(p)+'<a class="article-back" href="'+esc(urlFor(p))+'">বিস্তারিত পড়ুন →</a>'+shareMarkup(p);
   wireShare(article);return article;
  }
@@ -449,7 +449,7 @@ window.setInterval(updateBanglaClock,1000);
   main.querySelectorAll(".lead-grid,.layout,.welcome").forEach(el=>el.style.display="none");
   const detail=document.createElement("article");detail.className="article-card";
   detail.innerHTML='<a class="article-back" href="./">← প্রচ্ছদে ফিরে যান</a><div class="article-meta">'+esc(p.category||"সংবাদ")+' • '+esc(p.published_at?new Date(p.published_at).toLocaleString("bn-BD",{timeZone:"Asia/Dhaka"}):"")+'</div><h1>'+esc(p.title)+'</h1>'+
-   (p.image_url?'<img class="article-photo" src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'">':'')+
+   (p.image_url?'<img class="article-photo" src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'">'+(p.image_caption?'<div class="image-caption">'+esc(p.image_caption)+'</div>':''):'')+
    (p.summary?'<p><b>'+esc(p.summary)+'</b></p>':'')+reporterMarkup(p)+'<div class="article-body">'+esc(p.content)+'</div>'+shareMarkup(p);
   main.prepend(detail);wireShare(detail);document.title=p.title+" | দৈনিক আলোকিত জনপথ";
   const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href=urlFor(p);
@@ -457,11 +457,11 @@ window.setInterval(updateBanglaClock,1000);
  async function loadNews(){
   const id=new URLSearchParams(location.search).get("news");
   if(id){
-   const {data,error}=await db.from("news_posts").select("id,title,slug,category,summary,content,image_url,published_at,status,reporter_name,reporter_designation,reporter_location").eq("id",id).eq("status","published").maybeSingle();
+   const {data,error}=await db.from("news_posts").select("id,title,slug,category,summary,content,image_url,published_at,status,reporter_name,reporter_designation,reporter_location,image_caption").eq("id",id).eq("status","published").maybeSingle();
    if(error||!data){main.innerHTML='<section class="article-card"><h2>সংবাদটি পাওয়া যায়নি</h2><a class="article-back" href="./">প্রচ্ছদে ফিরে যান</a></section>';return}
    renderDetail(data);return;
   }
-  const {data,error}=await db.from("news_posts").select("id,title,slug,category,summary,content,image_url,published_at,status,reporter_name,reporter_designation,reporter_location").eq("status","published").order("published_at",{ascending:false}).limit(60);
+  const {data,error}=await db.from("news_posts").select("id,title,slug,category,summary,content,image_url,published_at,status,reporter_name,reporter_designation,reporter_location,image_caption").eq("status","published").order("published_at",{ascending:false}).limit(60);
   if(error){console.warn("News load error",error.message);return}
   if(data&&data.length)renderLists(data);
  }
