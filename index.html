@@ -50,6 +50,58 @@
 .top-menu a{display:block;padding:7px 12px;color:#fff;font-size:13px;font-weight:700;border-right:1px solid #ffffff2b}
 .top-menu a:hover,.top-menu a:focus{background:#df1725}
 @media(max-width:720px){.top-menu{justify-content:flex-start}.top-menu a{padding:7px 10px;font-size:12px}}
+
+/* Clean editorial newspaper layout inspired by major Bangla news portals */
+:root{--g:#9b101b;--gd:#641019;--r:#c71920;--ink:#202124;--paper:#fff}
+body{background:#fff;color:#202124;font-family:Arial,"Noto Sans Bengali",sans-serif}
+.topline{background:#f4f4f4;border-bottom:1px solid #ddd;color:#333}
+.top-menu a{color:#262626;padding:10px 14px;border-right:1px solid #e2e2e2;font-size:14px}
+.top-menu a:hover,.top-menu a:focus{background:#b5121b;color:#fff}
+.mast{border-bottom:1px solid #d8d8d8;padding:18px 10px 14px}
+.mast .logo{color:#b5121b;text-shadow:none;font-family:Georgia,"Noto Serif Bengali",serif;font-weight:900}
+.mast .logo span{color:#222}
+.mast .slogan{background:transparent;color:#555;border-top:1px solid #ddd;border-bottom:1px solid #ddd;padding:3px 18px;font-size:15px}
+.header-scenes{height:clamp(125px,22vw,260px);gap:2px;background:#fff}
+.header-scenes img{object-fit:cover}
+.banner-meta{background:#f6f6f6;color:#333;border-bottom:1px solid #ddd;padding:7px}
+.banner-meta .live-info .clock{color:#b5121b}
+.banner-meta .live-info span+span:before{color:#aaa}
+.nav{background:#b5121b;box-shadow:none}
+.menu{justify-content:flex-start}
+.menu a{font-size:14px;padding:10px 13px}
+.menu a:hover,.menu a:focus{background:#7e0d14}
+.breaking{border:0;border-top:1px solid #ddd;border-bottom:1px solid #ddd;margin-top:12px}
+.breaking strong{background:#b5121b}
+.container{max-width:1180px}
+.welcome{border-left:3px solid #b5121b;background:#fafafa}
+.welcome h2{color:#b5121b}
+.section-title{color:#222;border-left:0;border-bottom:2px solid #b5121b;padding:4px 0 8px;font-size:22px}
+.panel{border-radius:0;box-shadow:none;border:0;border-bottom:1px solid #ddd;padding:12px;background:#fff}
+.lead-grid,.layout{gap:20px}
+.slider{border-radius:0;background:#222}
+.slide{border-radius:0;background:linear-gradient(0deg,rgba(0,0,0,.84),rgba(0,0,0,.02)),linear-gradient(135deg,#444,#9b101b)}
+.slide:nth-child(2){background:linear-gradient(0deg,rgba(0,0,0,.84),rgba(0,0,0,.02)),linear-gradient(135deg,#333,#8b252b)}
+.slide:nth-child(3){background:linear-gradient(0deg,rgba(0,0,0,.84),rgba(0,0,0,.02)),linear-gradient(135deg,#333,#6d6d6d)}
+.slide .tag{background:#b5121b}
+.thumb{border-radius:0;background:#eee;color:#555}
+.mini{border-bottom:1px solid #e5e5e5}
+.latest-item{background:#fff;border:0;border-bottom:1px solid #ddd;border-radius:0;padding:12px 4px}
+.categories a{border-radius:0;background:#f3f3f3!important;color:#222;border-left:3px solid #b5121b}
+.cat-section .section-title{border-left:0;border-bottom:2px solid var(--cat)}
+.cat-section .placeholder{border:0;border-top:1px solid #ddd;border-radius:0;background:#fafafa}
+.footer{background:#252525}
+@media(max-width:720px){
+ .mast{padding:12px 5px}
+ .mast .logo{font-size:clamp(26px,7.2vw,39px)}
+ .header-scenes{height:118px}
+ .banner-meta .live-info{font-size:10px}
+ .menu a{padding:9px 11px;font-size:13px}
+ .panel{padding:10px 4px}
+ .section-title{font-size:19px}
+ .lead-grid,.layout{gap:10px}
+ .slider,.slide{min-height:220px}
+}
+
 </style>
 </head>
 <body>
