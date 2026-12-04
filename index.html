@@ -711,7 +711,7 @@ window.setInterval(updateBanglaClock,1000);
 .share-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px;padding-top:10px;border-top:1px solid #eee}
 .share-row a,.share-row button{display:inline-block;border:0;border-radius:4px;padding:8px 12px;font:700 13px Arial,sans-serif;color:#fff;cursor:pointer;text-decoration:none}
 .share-fb{background:#1877f2}.share-wa{background:#168b4b}.share-tg{background:#229ed9}.share-copy{background:#555}.share-native{background:#a90019}
-.article-body{white-space:pre-wrap;line-height:1.9;font-size:17px;color:#222}
+.article-body{white-space:pre-wrap;line-height:1.9;font-size:17px;color:#222}.article-stats{font-size:14px;color:#555;background:#f7f7f7;border:1px solid #eee;border-radius:6px;padding:9px 11px;margin-top:14px}.article-stats b{color:#a90019;font-variant-numeric:tabular-nums}
 .article-back{display:inline-block;margin:8px 0;color:#a90019;font-weight:bold}
 .share-note{font-size:12px;color:#777;margin-top:6px}
 </style>
@@ -729,7 +729,7 @@ window.setInterval(updateBanglaClock,1000);
  function shareMarkup(p){
   const link=urlFor(p),title=p.title||"দৈনিক আলোকিত জনপথ";
   const encodedUrl=encodeURIComponent(link),encodedText=encodeURIComponent(title+" — দৈনিক আলোকিত জনপথ");
-  return '<div class="share-row" aria-label="সংবাদ শেয়ার">'+
+  return '<div class="article-stats" data-stats-for="'+esc(p.id)+'">👁️ ভিউ: <b class="view-count">লোড হচ্ছে</b>　↗ শেয়ার: <b class="share-count">লোড হচ্ছে</b></div><div class="share-row" data-share-news="'+esc(p.id)+'" aria-label="সংবাদ শেয়ার">'+
    '<a class="share-fb" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u='+encodedUrl+'">Facebook</a>'+
    '<a class="share-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodedText+'%20'+encodedUrl+'">WhatsApp</a>'+
    '<a class="share-tg" target="_blank" rel="noopener noreferrer" href="https://t.me/share/url?url='+encodedUrl+'&text='+encodedText+'">Telegram</a>'+
@@ -737,7 +737,10 @@ window.setInterval(updateBanglaClock,1000);
    '<button class="share-native" type="button" data-native="'+esc(link)+'" data-title="'+esc(title)+'">Share</button>'+
    '</div>';
  }
+ function loadStats(root){root.querySelectorAll("[data-stats-for]").forEach(async el=>{const id=el.getAttribute("data-stats-for");const {data,error}=await db.rpc("get_news_public_counts",{p_news_id:id});if(error||!data||!data.length){el.innerHTML="👁️ ভিউ: <b>০</b>　↗ শেয়ার: <b>০</b>";return}el.innerHTML="👁️ ভিউ: <b>"+Number(data[0].views||0).toLocaleString("bn-BD")+"</b>　↗ শেয়ার: <b>"+Number(data[0].shares||0).toLocaleString("bn-BD")+"</b>"})}
+ function countShare(root){root.querySelectorAll("[data-share-news]").forEach(el=>{const id=el.getAttribute("data-share-news");el.querySelectorAll("a,button").forEach(btn=>{btn.addEventListener("click",()=>{db.rpc("record_news_share",{p_news_id:id}).then(()=>loadStats(root))},{once:true})})})}
  function wireShare(root){
+  countShare(root);loadStats(root);
   root.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{
    const link=b.getAttribute("data-copy");
    try{await navigator.clipboard.writeText(link);b.textContent="কপি হয়েছে ✓"}
