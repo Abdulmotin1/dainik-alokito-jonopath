@@ -43,10 +43,17 @@
 .banner-meta .live-info span+span:before{content:"|";color:#f6d36a;margin-right:14px}
 .banner-meta .live-info .clock{color:#ffe18a;font-variant-numeric:tabular-nums}
 @media(max-width:720px){.mast{padding:10px 6px}.mast .logo{font-size:clamp(26px,7.2vw,39px)}.mast .slogan{font-size:15px;padding:2px 15px}.header-scenes{height:145px}.banner-meta{padding:8px 6px}.banner-meta .live-info{gap:3px 8px;font-size:11px}.banner-meta .live-info span+span:before{margin-right:6px}}
+
+/* Topbar category navigation */
+.topline{display:block;padding:0;background:#073f24}
+.top-menu{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:center;gap:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+.top-menu a{display:block;padding:7px 12px;color:#fff;font-size:13px;font-weight:700;border-right:1px solid #ffffff2b}
+.top-menu a:hover,.top-menu a:focus{background:#df1725}
+@media(max-width:720px){.top-menu{justify-content:flex-start}.top-menu a{padding:7px 10px;font-size:12px}}
 </style>
 </head>
 <body>
-<div class="topline"><span>অনলাইন বাংলা সংবাদপত্র</span></div>
+<div class="topline"><nav class="top-menu" aria-label="উপরের বিভাগ মেনু"><a href="#জাতীয়">জাতীয়</a><a href="#আন্তর্জাতিক">আন্তর্জাতিক</a><a href="#রাজনীতি">রাজনীতি</a><a href="#সারাদেশ">সারাদেশ</a><a href="#অর্থনীতি">অর্থনীতি</a><a href="#খেলাধুলা">খেলাধুলা</a><a href="#বিনোদন">বিনোদন</a><a href="#প্রযুক্তি">প্রযুক্তি</a><a href="#শিক্ষা">শিক্ষা</a><a href="#স্বাস্থ্য">স্বাস্থ্য</a></nav></div>
 <header class="mast">
  <div class="brand">
   <div><div class="logo">দৈনিক <span>আলোকিত জনপথ</span></div><div class="slogan">সত্যের পথে, জনতার সাথে</div></div>
