@@ -271,6 +271,23 @@ body{background:#fff;color:#171717;font-family:Georgia,"Noto Serif Bengali","Sol
 </div></nav>
 <div class="breaking"><strong>ব্রেকিং নিউজ</strong><div class="ticker">দৈনিক আলোকিত জনপথের সর্বশেষ সংবাদ জানতে আমাদের সঙ্গে থাকুন।</div></div>
 <main class="container">
+<style>
+.prayer-box{background:#f8f5f0;border:1px solid #e4d8c9;padding:14px;margin:14px 0 18px}
+.prayer-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.prayer-head h2{margin:0;color:#8b1720;font-size:21px}
+.prayer-date{font-size:13px;color:#555}
+.prayer-times{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px}
+.prayer-time{background:#fff;border:1px solid #e8e1d8;text-align:center;padding:9px 4px}
+.prayer-time b{display:block;color:#8b1720;font-size:14px}
+.prayer-time span{font-size:16px;font-weight:700;direction:ltr;display:block}
+.prayer-note{font-size:12px;color:#666;margin:9px 0 0}
+@media(max-width:600px){.prayer-times{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="prayer-box" aria-label="ঢাকার নামাজের সময়সূচী">
+ <div class="prayer-head"><h2>🕌 নামাজের সময়সূচী — ঢাকা</h2><span class="prayer-date" id="prayerDate">সময় লোড হচ্ছে…</span></div>
+ <div class="prayer-times" id="prayerTimes"><div class="prayer-time"><b>ফজর</b><span>—</span></div><div class="prayer-time"><b>সূর্যোদয়</b><span>—</span></div><div class="prayer-time"><b>যোহর</b><span>—</span></div><div class="prayer-time"><b>আসর</b><span>—</span></div><div class="prayer-time"><b>মাগরিব</b><span>—</span></div><div class="prayer-time"><b>এশা</b><span>—</span></div></div>
+ <p class="prayer-note" id="prayerNote">ঢাকা, বাংলাদেশ | স্থানীয় মসজিদের জামাতের সময় ভিন্ন হতে পারে।</p>
+</section>
 <section class="welcome"><h2>স্বাগতম</h2><p>দৈনিক আলোকিত জনপথে আপনাকে স্বাগতম। সত্যের পথে, জনতার সাথে—সারা বাংলাদেশের খবর জানতে আমাদের সঙ্গে থাকুন।</p></section>
 <div class="lead-grid">
 <section class="panel"><h2 class="section-title">প্রধান সংবাদ</h2>
@@ -302,6 +319,25 @@ body{background:#fff;color:#171717;font-family:Georgia,"Noto Serif Bengali","Sol
 </div></main>
 <div id="ad-footer" class="ad-slot footer-ad" aria-label="বিজ্ঞাপন"></div>
 <footer class="footer"><h2>দৈনিক আলোকিত জনপথ</h2><p>সত্যের পথে, জনতার সাথে।</p><p>পরিচিতি: সারা বাংলাদেশ</p><small>© দৈনিক আলোকিত জনপথ — সর্বস্বত্ব সংরক্ষিত</small></footer>
+<script>
+/* Dhaka daily prayer timetable */
+(async function(){
+ const dateEl=document.getElementById("prayerDate"),timesEl=document.getElementById("prayerTimes"),noteEl=document.getElementById("prayerNote");
+ if(!dateEl||!timesEl)return;
+ const today=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date());
+ const bn=s=>String(s).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);
+ dateEl.textContent="তারিখ: "+new Intl.DateTimeFormat("bn-BD",{timeZone:"Asia/Dhaka",dateStyle:"full"}).format(new Date());
+ try{
+  const res=await fetch("https://api.aladhan.com/v1/timingsByCity/"+today+"?city=Dhaka&country=Bangladesh&method=1");
+  if(!res.ok)throw new Error("Prayer API unavailable");
+  const json=await res.json();if(json.code!==200||!json.data||!json.data.timings)throw new Error("No prayer data");
+  const t=json.data.timings;
+  const items=[["ফজর",t.Fajr],["সূর্যোদয়",t.Sunrise],["যোহর",t.Dhuhr],["আসর",t.Asr],["মাগরিব",t.Maghrib],["এশা",t.Isha]];
+  timesEl.innerHTML=items.map(([name,value])=>'<div class="prayer-time"><b>'+name+'</b><span>'+bn(String(value).slice(0,5))+'</span></div>').join("");
+  noteEl.textContent="ঢাকা, বাংলাদেশ | হিসাবভিত্তিক সময়সূচী। স্থানীয় মসজিদের জামাতের সময় ভিন্ন হতে পারে।";
+ }catch(e){timesEl.innerHTML='<div class="prayer-time" style="grid-column:1/-1">সময় পাওয়া যাচ্ছে না। ইন্টারনেট সংযোগ পরীক্ষা করুন।</div>';noteEl.textContent="অনলাইন সেবা সাময়িকভাবে পাওয়া যাচ্ছে না।";}
+})();
+</script>
 <script>
 let currentSlide=0;const slides=document.querySelectorAll('.slide');
 function showSlide(n){slides[currentSlide].classList.remove('active');currentSlide=(n+slides.length)%slides.length;slides[currentSlide].classList.add('active')}
