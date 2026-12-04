@@ -30,7 +30,7 @@
 </style>
 </head>
 <body>
-<div class="topline"><span>দৈনিক আলোকিত জনপথ</span><span>সারা বাংলাদেশের সংবাদ</span></div>
+<div class="topline"><span>দৈনিক আলোকিত জনপথ</span><span id="liveDateTime">তারিখ ও সময় লোড হচ্ছে...</span></div>
 <header class="mast">
  <div class="brand">
   <svg viewBox="0 0 100 100" role="img" aria-label="বাংলাদেশের মানচিত্র ও সূর্যের প্রতীক">
@@ -124,5 +124,17 @@ let currentPhoto=0;const photoSlides=document.querySelectorAll('.photo-slide');c
 function showPhoto(n){photoSlides[currentPhoto].classList.remove('active');photoDots[currentPhoto].classList.remove('active');currentPhoto=(n+photoSlides.length)%photoSlides.length;photoSlides[currentPhoto].classList.add('active');photoDots[currentPhoto].classList.add('active')}
 function movePhoto(step){showPhoto(currentPhoto+step)}
 setInterval(()=>showPhoto(currentPhoto+1),5000);
+
+function updateBanglaClock(){
+ const now=new Date();
+ const options={timeZone:'Asia/Dhaka'};
+ const banglaDate=new Intl.DateTimeFormat('bn-BD-u-ca-beng',{...options,day:'numeric',month:'long',year:'numeric'}).format(now);
+ const englishDate=new Intl.DateTimeFormat('en-GB',{...options,day:'2-digit',month:'long',year:'numeric'}).format(now);
+ const time=new Intl.DateTimeFormat('bn-BD',{...options,hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}).format(now);
+ const el=document.getElementById('liveDateTime');
+ if(el) el.textContent='বাংলা: '+banglaDate+' | English: '+englishDate+' | সময়: '+time;
+}
+updateBanglaClock();
+setInterval(updateBanglaClock,1000);
 </script>
 </body></html>
