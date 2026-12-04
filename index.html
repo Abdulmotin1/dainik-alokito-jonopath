@@ -250,7 +250,9 @@ body{background:#fff;color:#171717;font-family:Georgia,"Noto Serif Bengali","Sol
 <style id="prayer-sidebar-style">
 .prayer-sidebar{align-self:start;border:1px solid #e5d9c9;background:#fffdf9;padding:12px!important}
 .prayer-sidebar .prayer-box{background:#fff;border:1px solid #dedede;padding:0;margin:0 0 14px;box-shadow:0 2px 8px #0000000b}
-.prayer-sidebar .prayer-brand{display:flex;align-items:center;justify-content:center;gap:9px;padding:13px 8px 10px;background:#f7fafc;border-bottom:1px solid #e5e9ec}
+.prayer-sidebar .prayer-brand{ text-decoration:none; cursor:pointer; transition:opacity .2s ease; }
+.prayer-brand:hover{opacity:.85;}
+.prayer-brand{display:flex;align-items:center;justify-content:center;gap:9px;padding:13px 8px 10px;background:#f7fafc;border-bottom:1px solid #e5e9ec}
 .prayer-sidebar .prayer-brand-mark{width:43px;height:43px;flex:none}
 .prayer-sidebar .prayer-brand-name{font-family:Arial,sans-serif;font-size:17px;line-height:1.15;font-weight:900;letter-spacing:.5px;color:#07558c}
 .prayer-sidebar .prayer-brand-name small{display:block;font-family:Arial,"Noto Sans Bengali",sans-serif;font-size:12px;letter-spacing:0;color:#526575;margin-top:3px}
@@ -319,14 +321,14 @@ body{background:#fff;color:#171717;font-family:Georgia,"Noto Serif Bengali","Sol
 </section>
 <aside class="panel prayer-sidebar">
 <section class="prayer-box" aria-label="ঢাকার নামাজের সময়সূচী">
- <div class="prayer-brand" aria-label="মিয়াজী ইন্টারনেট লোগো">
+ <a class="prayer-brand" href="https://lime-bert-80.tiiny.site/" target="_blank" rel="noopener noreferrer" aria-label="মিয়াজী ইন্টারনেট ওয়েবসাইট খুলুন">
   <svg class="prayer-brand-mark" viewBox="0 0 64 64" role="img" aria-label="Miazi Internet logo">
    <circle cx="32" cy="32" r="29" fill="#07558c"/>
    <path d="M13 25c10-10 28-10 38 0M19 32c7-7 19-7 26 0M26 39c3-3 9-3 12 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
    <circle cx="32" cy="47" r="3.5" fill="#f5b72e"/>
   </svg>
   <div class="prayer-brand-name">MIAZI INTERNET<small>মিয়াজী ইন্টারনেট</small></div>
- </div>
+ </a>
  <div class="prayer-head"><h2>🕌 নামাজের সময়সূচী — ঢাকা</h2><span class="prayer-date" id="prayerDate">সময় লোড হচ্ছে…</span></div>
  <div class="prayer-times" id="prayerTimes"><div class="prayer-time"><b>ফজর</b><span>—</span></div><div class="prayer-time"><b>সূর্যোদয়</b><span>—</span></div><div class="prayer-time"><b>যোহর</b><span>—</span></div><div class="prayer-time"><b>আসর</b><span>—</span></div><div class="prayer-time"><b>মাগরিব</b><span>—</span></div><div class="prayer-time"><b>এশা</b><span>—</span></div></div>
  <p class="prayer-note" id="prayerNote">ঢাকা, বাংলাদেশ | স্থানীয় মসজিদের জামাতের সময় ভিন্ন হতে পারে।</p>
