@@ -157,41 +157,33 @@ function movePhoto(step){showPhoto(currentPhoto+step)}
 setInterval(()=>showPhoto(currentPhoto+1),5000);
 
 function updateBanglaClock(){
- const now=new Date();
- const zone='Asia/Dhaka';
- const bm=document.getElementById('banglaMonth');
- const b=document.getElementById('banglaDate');
- const em=document.getElementById('englishMonth');
- const e=document.getElementById('englishDate');
- const local=document.getElementById('bdLocal');
- const clock=document.getElementById('liveClock');
- function dhakaParts(){
-  const p=new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now);
-  const get=t=>{const x=p.find(v=>v.type===t);return x?Number(x.value):0;};
-  return {year:get('year'),month:get('month'),day:get('day')};
- }
+ const now=new Date(), zone='Asia/Dhaka';
+ const bm=document.getElementById('banglaMonth'), b=document.getElementById('banglaDate');
+ const em=document.getElementById('englishMonth'), e=document.getElementById('englishDate');
+ const local=document.getElementById('bdLocal'), clock=document.getElementById('liveClock');
+ function parts(opts){return new Intl.DateTimeFormat('en-GB',Object.assign({timeZone:zone},opts)).formatToParts(now);}
+ function val(arr,key){for(let i=0;i<arr.length;i++){if(arr[i].type===key)return arr[i].value;}return '';}
+ function bn(n){return String(n).replace(/[0-9]/g,function(x){return '০১২৩৪৫৬৭৮৯'.charAt(Number(x));});}
  try{
-  const d=dhakaParts();
-  const thisYear=d.month>4||(d.month===4&&d.day>=14)?d.year:d.year-1;
-  const startDate=Date.UTC(thisYear,3,14);
-  const currentDate=Date.UTC(d.year,d.month-1,d.day);
-  let remaining=Math.floor((currentDate-startDate)/86400000);
-  const leapNext=((thisYear+1)%4===0&&((thisYear+1)%100!==0||(thisYear+1)%400===0));
+  const p=parts({year:'numeric',month:'numeric',day:'numeric'});
+  const y=Number(val(p,'year')), m=Number(val(p,'month')), d=Number(val(p,'day'));
+  const by=(m>4||(m===4&&d>=14))?y:y-1;
+  let days=Math.floor((Date.UTC(y,m-1,d)-Date.UTC(by,3,14))/86400000);
+  const leap=((by+1)%4===0&&((by+1)%100!==0||(by+1)%400===0));
   const names=['বৈশাখ','জ্যৈষ্ঠ','আষাঢ়','শ্রাবণ','ভাদ্র','আশ্বিন','কার্তিক','অগ্রহায়ণ','পৌষ','মাঘ','ফাল্গুন','চৈত্র'];
-  const lengths=[31,31,31,31,31,30,30,30,30,30,leapNext?30:29,30];
-  let mi=0;
-  while(mi<11&&remaining>=lengths[mi]){remaining-=lengths[mi];mi++;}
-  const bnDigits=n=>String(n).replace(/\d/g,x=>'০১২৩৪৫৬৭৮৯'[Number(x)]);
-  if(bm)bm.textContent='বাংলা মাস: '+names[mi];\n  if(b)b.textContent='বাংলা তারিখ: '+bnDigits(remaining+1)+' | বাংলা সাল: '+bnDigits(thisYear-593);
- }catch(err){if(b)b.textContent='বাংলা তারিখ গণনা করা যাচ্ছে না';}
+  const lens=[31,31,31,31,31,30,30,30,30,30,leap?30:29,30];
+  let i=0; while(i<11&&days>=lens[i]){days-=lens[i];i++;}
+  if(bm)bm.textContent='বাংলা মাস: '+names[i];
+  if(b)b.textContent='বাংলা তারিখ: '+bn(days+1)+' | বাংলা সাল: '+bn(by-593);
+ }catch(ex){if(bm)bm.textContent='বাংলা মাস: —';if(b)b.textContent='বাংলা তারিখ ও সাল: —';}
  try{
-  const ep=new Intl.DateTimeFormat('en-GB',{timeZone:zone,weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(now);
-  if(e)e.textContent='English date: '+ep;
- }catch(err){if(e)e.textContent='English date unavailable';}
+  const p=parts({weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+  if(em)em.textContent='ইংরেজি মাস: '+val(p,'month');
+  if(e)e.textContent='ইংরেজি তারিখ: '+val(p,'weekday')+', '+val(p,'day')+', '+val(p,'year');
+ }catch(ex){if(em)em.textContent='ইংরেজি মাস: —';if(e)e.textContent='ইংরেজি তারিখ: —';}
  if(local)local.textContent='বাংলাদেশ সময়: ঢাকা (UTC+৬)';
- try{
-  if(clock)clock.textContent='লাইভ ঘড়ি: '+new Intl.DateTimeFormat('bn-BD',{timeZone:zone,hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}).format(now);
- }catch(err){if(clock)clock.textContent='লাইভ ঘড়ি: '+now.toLocaleTimeString();}
+ try{if(clock)clock.textContent='লাইভ ঘড়ি: '+new Intl.DateTimeFormat('bn-BD',{timeZone:zone,hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}).format(now);}
+ catch(ex){if(clock)clock.textContent='লাইভ ঘড়ি: '+new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(now);}
 }
 updateBanglaClock();
 window.setInterval(updateBanglaClock,1000);
