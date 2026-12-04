@@ -153,6 +153,11 @@ body{font-size:16px}
  .photo-stage{height:210px}
 }
 
+
+/* One full-width Victory Day masthead image replaces the three-photo strip */
+.header-scenes.victory-header{display:block;width:100%;height:auto;max-height:none;overflow:hidden;background:#fff}
+.header-scenes.victory-header img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;margin:0 auto}
+@media(max-width:720px){.header-scenes.victory-header img{max-height:none;width:100%;height:auto}}
 </style>
 </head>
 <body>
@@ -162,10 +167,8 @@ body{font-size:16px}
   <div><div class="logo">দৈনিক <span>আলোকিত জনপথ</span></div><div class="slogan">সত্যের পথে, জনতার সাথে</div></div>
  </div>
 </header>
-<section class="header-scenes" aria-label="ভৈরবের সেতু, দুর্জয় ভাস্কর্য ও সবুজ ধানক্ষেত">
- <div class="scene"><img src="https://en.ntvbd.com/sites/default/files/styles/big_3/public/images/2017/11/04/photo-1509775175.jpg?itok=mXLW7q7_&timestamp=1573118385" alt="ভৈরবের মেঘনা সেতু"></div>
- <div class="scene"><img src="https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bhairab-kishoreganj/2024/12/0ac833ae32ba4ab49251da6e03c504e2.jpg" alt="দুর্জয় ভৈরব ভাস্কর্য"></div>
- <div class="scene"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85" alt="সবুজ ধানক্ষেত ও গ্রামবাংলা"></div>
+<section class="header-scenes victory-header" aria-label="মহান বিজয় দিবসের বিশেষ ব্যানার">
+ <img src="./victory-header.jpg" alt="দৈনিক আলোকিত জনপথ — মহান বিজয় দিবসের বিশেষ ব্যানার">
 </section>
 <div class="banner-meta">
  <div class="live-info" aria-label="বাংলা তারিখ, ইংরেজি তারিখ ও বাংলাদেশ সময়">
