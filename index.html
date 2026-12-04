@@ -248,25 +248,25 @@ body{background:#fff;color:#171717;font-family:Georgia,"Noto Serif Bengali","Sol
 </script>
 
 <style id="prayer-sidebar-style">
-.prayer-sidebar{align-self:start;border:1px solid #e5d9c9;background:#fffdf9;padding:12px!important}
-.prayer-sidebar .prayer-box{background:#fff;border:1px solid #dedede;padding:0;margin:0 0 14px;box-shadow:0 2px 8px #0000000b}
-.prayer-sidebar .prayer-brand{ text-decoration:none; cursor:pointer; transition:opacity .2s ease; }
-.prayer-brand:hover{opacity:.85;}
-.prayer-brand{display:flex;align-items:center;justify-content:center;gap:9px;padding:13px 8px 10px;background:#f7fafc;border-bottom:1px solid #e5e9ec}
-.prayer-sidebar .prayer-brand-mark{width:43px;height:43px;flex:none}
+/* Clean editorial prayer card, inspired by newspaper sidebars */
+.prayer-sidebar{align-self:start;background:transparent!important;border:0!important;padding:0!important}
+.prayer-sidebar .prayer-box{background:#fff;border:1px solid #e3e3e3;padding:0;margin:0 0 18px;box-shadow:0 2px 7px #0000000a;border-radius:3px;overflow:hidden}
+.prayer-sidebar .prayer-brand{text-decoration:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 10px 12px;background:#fff;border-bottom:1px solid #eee;transition:background .2s ease}
+.prayer-sidebar .prayer-brand:hover{background:#f7fafc}
+.prayer-sidebar .prayer-brand-mark{width:42px;height:42px;flex:none}
 .prayer-sidebar .prayer-brand-name{font-family:Arial,sans-serif;font-size:17px;line-height:1.15;font-weight:900;letter-spacing:.5px;color:#07558c}
 .prayer-sidebar .prayer-brand-name small{display:block;font-family:Arial,"Noto Sans Bengali",sans-serif;font-size:12px;letter-spacing:0;color:#526575;margin-top:3px}
-.prayer-sidebar .prayer-head{display:block;padding:11px 10px 0;text-align:center}
-.prayer-sidebar .prayer-head h2{margin:0;color:#07558c;font-size:19px;line-height:1.5}
-.prayer-sidebar .prayer-date{display:block;font-size:12px;color:#555;margin-top:5px}
-.prayer-sidebar .prayer-times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
-.prayer-sidebar .prayer-time{background:#fff;border:1px solid #e8e1d8;text-align:center;padding:8px 4px}
-.prayer-sidebar .prayer-time b{display:block;color:#8b1720;font-size:14px}
-.prayer-sidebar .prayer-time span{font-size:16px;font-weight:700;direction:ltr;display:block}
-.prayer-sidebar .prayer-note{font-size:11px;color:#666;margin:9px 0 0;line-height:1.5}
-.prayer-sidebar .prayer-credit{font-size:12px;color:#8b1720;border-top:1px solid #e8e1d8;padding-top:8px;margin:9px 0 0;text-align:center}
-@media(max-width:900px){.prayer-sidebar .prayer-times{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.prayer-sidebar .prayer-times{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.prayer-sidebar .prayer-head{display:block;padding:13px 12px 9px;text-align:left;border-bottom:1px solid #eee}
+.prayer-sidebar .prayer-head h2{margin:0;color:#222;font-size:19px;line-height:1.5;font-weight:800;border-left:4px solid #0878a5;padding-left:9px}
+.prayer-sidebar .prayer-date{display:block;font-size:12px;color:#777;margin:7px 0 0 13px}
+.prayer-sidebar .prayer-times{display:block;margin:0;padding:0 12px}
+.prayer-sidebar .prayer-time{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:0;border-bottom:1px solid #eee;text-align:left;padding:10px 3px}
+.prayer-sidebar .prayer-time b{display:block;color:#333;font-size:14px;font-weight:600}
+.prayer-sidebar .prayer-time span{font-size:15px;font-weight:700;color:#111;direction:ltr;display:block}
+.prayer-sidebar .prayer-note{font-size:11px;color:#777;margin:10px 14px 0;line-height:1.6}
+.prayer-sidebar .prayer-credit{font-size:12px;color:#555;border-top:1px solid #eee;padding:10px 12px;margin:10px 0 0;text-align:center;background:#fafafa}
+.prayer-sidebar .section-title{margin-top:16px}
+@media(max-width:900px){.prayer-sidebar .prayer-times{display:block}}
 </style>
 
 </head>
