@@ -163,24 +163,25 @@ function updateBanglaClock(){
  const e=document.getElementById('englishDate');
  const local=document.getElementById('bdLocal');
  const clock=document.getElementById('liveClock');
- try {
-  const banglaParts=new Intl.DateTimeFormat('bn-BD-u-ca-beng',{timeZone:zone,day:'numeric',month:'long',year:'numeric'}).formatToParts(now);
-  const get=(parts,type)=>{const item=parts.find(p=>p.type===type);return item?item.value:''};
-  if(b) b.textContent='বাংলা মাস: '+get(banglaParts,'month')+' | বাংলা তারিখ: '+get(banglaParts,'day')+' | বাংলা সাল: '+get(banglaParts,'year');
- } catch(err) {
-  if(b) b.textContent='বাংলা তারিখ: '+new Intl.DateTimeFormat('bn-BD',{timeZone:zone,day:'numeric',month:'long',year:'numeric'}).format(now);
+ const parts=(locale,options)=>new Intl.DateTimeFormat(locale,options).formatToParts(now);
+ const val=(list,type)=>{const x=list.find(p=>p.type===type);return x?x.value:''};
+ try{
+  const bp=parts('bn-BD-u-ca-beng',{timeZone:zone,day:'numeric',month:'long',year:'numeric'});
+  if(b)b.textContent='বাংলা মাস: '+val(bp,'month')+' | বাংলা তারিখ: '+val(bp,'day')+' | বাংলা সাল: '+val(bp,'year');
+ }catch(err){
+  try{if(b)b.textContent='বাংলা তারিখ: '+new Intl.DateTimeFormat('bn-BD-u-ca-beng',{timeZone:zone,dateStyle:'full'}).format(now);}
+  catch(e2){if(b)b.textContent='বাংলা তারিখ দেখানো যাচ্ছে না';}
  }
- try {
-  const englishParts=new Intl.DateTimeFormat('en-GB',{timeZone:zone,weekday:'long',day:'2-digit',month:'long',year:'numeric'}).formatToParts(now);
-  const getEnglish=(type)=>{const item=englishParts.find(p=>p.type===type);return item?item.value:''};
-  if(e) e.textContent='ইংরেজি মাস: '+getEnglish('month')+' | ইংরেজি তারিখ: '+getEnglish('day')+' | দিন: '+getEnglish('weekday')+' | ইংরেজি সাল: '+getEnglish('year');
- } catch(err) { if(e) e.textContent='ইংরেজি তারিখ দেখানো যাচ্ছে না'; }
- if(local) local.textContent='বাংলাদেশের স্থানীয় সময়: ঢাকা (UTC+৬)';
- try {
-  if(clock) clock.textContent='লাইভ ঘড়ি: '+new Intl.DateTimeFormat('bn-BD',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(now);
- } catch(err) { if(clock) clock.textContent='লাইভ ঘড়ি: '+now.toLocaleTimeString('bn-BD'); }
+ try{
+  const ep=parts('bn-BD',{timeZone:zone,weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+  if(e)e.textContent='ইংরেজি মাস: '+val(ep,'month')+' | ইংরেজি তারিখ: '+val(ep,'day')+' | দিন: '+val(ep,'weekday')+' | ইংরেজি সাল: '+val(ep,'year');
+ }catch(err){if(e)e.textContent='ইংরেজি তারিখ লোড হচ্ছে না';}
+ if(local)local.textContent='বাংলাদেশের স্থানীয় সময়: ঢাকা (UTC+৬)';
+ try{
+  if(clock)clock.textContent='লাইভ ঘড়ি: '+new Intl.DateTimeFormat('bn-BD',{timeZone:zone,hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}).format(now);
+ }catch(err){if(clock)clock.textContent='লাইভ ঘড়ি: '+now.toLocaleTimeString();}
 }
 updateBanglaClock();
-setInterval(updateBanglaClock,1000);
+window.setInterval(updateBanglaClock,1000);
 </script>
 </body></html>
