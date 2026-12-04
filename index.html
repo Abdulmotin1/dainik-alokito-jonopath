@@ -158,6 +158,11 @@ body{font-size:16px}
 .header-scenes.victory-header{display:block;width:100%;height:auto;max-height:none;overflow:hidden;background:#fff}
 .header-scenes.victory-header img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;margin:0 auto}
 @media(max-width:720px){.header-scenes.victory-header img{max-height:none;width:100%;height:auto}}
+
+/* Automatic monthly text-free masthead: 4 columns × 3 rows sprite */
+.monthly-masthead{width:100%;aspect-ratio:2/1;max-height:360px;margin:0 auto;background-image:url("./monthly-banner-sprite.jpg");background-repeat:no-repeat;background-size:400% 300%;background-position:0 0;background-color:#e8f2e9}
+@media(max-width:720px){.monthly-masthead{aspect-ratio:2/1;max-height:none}}
+
 </style>
 </head>
 <body>
@@ -167,9 +172,7 @@ body{font-size:16px}
   <div><div class="logo">দৈনিক <span>আলোকিত জনপথ</span></div><div class="slogan">সত্যের পথে, জনতার সাথে</div></div>
  </div>
 </header>
-<section class="header-scenes victory-header" aria-label="মহান বিজয় দিবসের বিশেষ ব্যানার">
- <img src="./victory-header.jpg" alt="দৈনিক আলোকিত জনপথ — মহান বিজয় দিবসের বিশেষ ব্যানার">
-</section>
+<section class="monthly-masthead" id="monthlyMasthead" role="img" aria-label="বাংলাদেশের ঋতু, প্রকৃতি ও জাতীয় দিবসের মাসভিত্তিক ব্যানার"></section>
 <div class="banner-meta">
  <div class="live-info" aria-label="বাংলা তারিখ, ইংরেজি তারিখ ও বাংলাদেশ সময়">
   <span id="banglaMonth">বাংলা মাস লোড হচ্ছে...</span>
@@ -257,4 +260,19 @@ function updateBanglaClock(){
 updateBanglaClock();
 window.setInterval(updateBanglaClock,1000);
 </script>
+
+<script>
+(function(){
+ const masthead=document.getElementById('monthlyMasthead');
+ if(!masthead)return;
+ function updateMonthlyMasthead(){
+   const month=Number(new Intl.DateTimeFormat('en-US',{month:'numeric',timeZone:'Asia/Dhaka'}).format(new Date()))-1;
+   const col=month%4, row=Math.floor(month/4);
+   masthead.style.backgroundPosition=(col*100/3)+'% '+(row*100/2)+'%';
+ }
+ updateMonthlyMasthead();
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)updateMonthlyMasthead();});
+})();
+</script>
+
 </body></html>
