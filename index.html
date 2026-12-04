@@ -324,7 +324,9 @@ body{background:#fff;color:#171717;font-family:Georgia,"Noto Serif Bengali","Sol
 (async function(){
  const dateEl=document.getElementById("prayerDate"),timesEl=document.getElementById("prayerTimes"),noteEl=document.getElementById("prayerNote");
  if(!dateEl||!timesEl)return;
- const today=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date());
+ const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",day:"2-digit",month:"2-digit",year:"numeric"}).formatToParts(new Date());
+ const part=k=>parts.find(p=>p.type===k).value;
+ const today=part("day")+"-"+part("month")+"-"+part("year");
  const bn=s=>String(s).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);
  dateEl.textContent="তারিখ: "+new Intl.DateTimeFormat("bn-BD",{timeZone:"Asia/Dhaka",dateStyle:"full"}).format(new Date());
  try{
