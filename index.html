@@ -344,6 +344,20 @@ body{background:#fff;color:#171717;font-family:Georgia,"Noto Serif Bengali","Sol
 
 
 <style id="PRAYER_ALL_DISTRICTS_V1">.prayer-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px 10px}.prayer-meta select{max-width:190px;padding:6px 9px;border:1px solid #bbb;border-radius:2px;background:#fff;color:#222;font:inherit}.next-prayer{margin:10px auto 8px;padding:8px 10px;background:#f7f2f2;border-top:1px solid #ddd;border-bottom:1px solid #ddd;color:#a90019;font-weight:700;text-align:center;font-size:14px}@media(max-width:600px){.prayer-meta select{max-width:150px;font-size:14px}.next-prayer{font-size:13px}}</style>
+<style id="PRAYER_PROTHOMALO_INSPIRED_V3">
+.prayer-sidebar .prayer-current{margin:10px 0 0;padding:10px 12px;background:#f8f1f1;border-left:4px solid #b5121b;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prayer-sidebar .prayer-current span{font-size:13px;color:#555}.prayer-sidebar .prayer-current strong{font-size:18px;color:#a90019}
+.prayer-sidebar .prayer-times{display:grid!important;grid-template-columns:1fr!important;padding:0 14px!important}
+.prayer-sidebar .prayer-time{display:flex!important;justify-content:space-between!important;align-items:center!important;padding:9px 5px!important;margin:0!important;border-bottom:1px solid #e7e7e7!important;background:#fff!important}
+.prayer-sidebar .prayer-time b{font-size:15px!important;color:#333!important}.prayer-sidebar .prayer-time span{font-size:16px!important;color:#a90019!important;font-weight:800!important}
+.prayer-sidebar .prayer-time.active{background:#fff4f1!important;border-left:4px solid #b5121b!important;padding-left:9px!important}
+.prayer-sidebar .prayer-time small{font-size:11px;background:#b5121b;color:#fff;padding:2px 5px;margin-left:5px}
+.prayer-sidebar .prayer-extras{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;padding:12px 8px;background:#f7f7f7;border-top:1px solid #ddd}
+.prayer-sidebar .prayer-extras>div{text-align:center;padding:7px 2px;background:#fff;border:1px solid #e5e5e5;min-width:0}
+.prayer-sidebar .prayer-extras b,.prayer-sidebar .prayer-extras span{display:block}.prayer-sidebar .prayer-extras b{font-size:11px;color:#555}.prayer-sidebar .prayer-extras span{font-size:14px;font-weight:800;color:#a90019}
+.prayer-sidebar .next-prayer{margin:10px 0 0!important;background:#a90019!important;color:#fff!important;border:0!important;padding:10px!important;font-size:14px!important}
+@media(max-width:720px){.prayer-sidebar .prayer-extras{gap:4px;padding:10px 5px}.prayer-sidebar .prayer-extras b{font-size:10px}.prayer-sidebar .prayer-extras span{font-size:13px}.prayer-sidebar .prayer-current strong{font-size:16px}}
+</style>
 </head>
 <body>
 <div class="topline"><nav class="top-menu" aria-label="উপরের বিভাগ মেনু"><a href="#জাতীয়">জাতীয়</a><a href="#আন্তর্জাতিক">আন্তর্জাতিক</a><a href="#রাজনীতি">রাজনীতি</a><a href="#সারাদেশ">সারাদেশ</a><a href="#অর্থনীতি">অর্থনীতি</a><a href="#খেলাধুলা">খেলাধুলা</a><a href="#বিনোদন">বিনোদন</a><a href="#প্রযুক্তি">প্রযুক্তি</a><a href="#শিক্ষা">শিক্ষা</a><a href="#স্বাস্থ্য">স্বাস্থ্য</a></nav></div>
@@ -444,42 +458,53 @@ body{background:#fff;color:#171717;font-family:Georgia,"Noto Serif Bengali","Sol
 <div id="ad-footer" class="ad-slot footer-ad" aria-label="বিজ্ঞাপন"></div>
 <footer class="footer"><h2>দৈনিক আলোকিত জনপথ</h2><p>সত্যের পথে, জনতার সাথে।</p><p>পরিচিতি: সারা বাংলাদেশ</p><small>© দৈনিক আলোকিত জনপথ — সর্বস্বত্ব সংরক্ষিত</small></footer>
 <script>
-/* Bangladesh 64-district prayer timetable */
+/* 64-district prayer widget using Prothom Alo prayer-time service */
 (async function(){
- const dateEl=document.getElementById("prayerDate"),timesEl=document.getElementById("prayerTimes"),noteEl=document.getElementById("prayerNote"),districtEl=document.getElementById("prayerDistrict"),nextEl=document.getElementById("nextPrayer");
+ const $=id=>document.getElementById(id),dateEl=$("prayerDate"),timesEl=$("prayerTimes"),noteEl=$("prayerNote"),districtEl=$("prayerDistrict"),nextEl=$("nextPrayer");
  if(!dateEl||!timesEl||!districtEl)return;
- const districts=["Bagerhat","Bandarban","Barguna","Barishal","Bhola","Bogura","Brahmanbaria","Chandpur","Chapainawabganj","Chattogram","Chuadanga","Cox's Bazar","Cumilla","Dhaka","Dinajpur","Faridpur","Feni","Gaibandha","Gazipur","Gopalganj","Habiganj","Jamalpur","Jashore","Jhalokati","Jhenaidah","Joypurhat","Khagrachhari","Khulna","Kishoreganj","Kurigram","Kushtia","Lakshmipur","Lalmonirhat","Madaripur","Magura","Manikganj","Meherpur","Moulvibazar","Munshiganj","Mymensingh","Naogaon","Narail","Narayanganj","Narsingdi","Natore","Netrokona","Nilphamari","Noakhali","Pabna","Panchagarh","Patuakhali","Pirojpur","Rajbari","Rajshahi","Rangamati","Rangpur","Satkhira","Shariatpur","Sherpur","Sirajganj","Sunamganj","Sylhet","Tangail","Thakurgaon"];
- const bnNames=["বাগেরহাট","বান্দরবান","বরগুনা","বরিশাল","ভোলা","বগুড়া","ব্রাহ্মণবাড়িয়া","চাঁদপুর","চাঁপাইনবাবগঞ্জ","চট্টগ্রাম","চুয়াডাঙ্গা","কক্সবাজার","কুমিল্লা","ঢাকা","দিনাজপুর","ফরিদপুর","ফেনী","গাইবান্ধা","গাজীপুর","গোপালগঞ্জ","হবিগঞ্জ","জামালপুর","যশোর","ঝালকাঠি","ঝিনাইদহ","জয়পুরহাট","খাগড়াছড়ি","খুলনা","কিশোরগঞ্জ","কুড়িগ্রাম","কুষ্টিয়া","লক্ষ্মীপুর","লালমনিরহাট","মাদারীপুর","মাগুরা","মানিকগঞ্জ","মেহেরপুর","মৌলভীবাজার","মুন্সিগঞ্জ","ময়মনসিংহ","নওগাঁ","নড়াইল","নারায়ণগঞ্জ","নরসিংদী","নাটোর","নেত্রকোনা","নীলফামারী","নোয়াখালী","পাবনা","পঞ্চগড়","পটুয়াখালী","পিরোজপুর","রাজবাড়ী","রাজশাহী","রাঙামাটি","রংপুর","সাতক্ষীরা","শরীয়তপুর","শেরপুর","সিরাজগঞ্জ","সুনামগঞ্জ","সিলেট","টাঙ্গাইল","ঠাকুরগাঁও"];
- const bn=s=>String(s).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);
- districts.forEach((d,i)=>{const o=document.createElement("option");o.value=d;o.textContent=bnNames[i];districtEl.append(o)});
- let selected="Dhaka";try{const saved=localStorage.getItem("dainikPrayerDistrict");if(districts.includes(saved))selected=saved}catch(e){}
+ const districts=[{"name":"Coxsbazar","bnName":"কক্সবাজার","sehri":-1,"iftar":-10},{"name":"Kishoreganj","bnName":"কিশোরগঞ্জ","sehri":-3,"iftar":-1},{"name":"Comilla","bnName":"কুমিল্লা","sehri":-3,"iftar":-4},{"name":"Kushtia","bnName":"কুষ্টিয়া","sehri":5,"iftar":5},{"name":"Kurigram","bnName":"কুড়িগ্রাম","sehri":-2,"iftar":7},{"name":"Khagrachhari","bnName":"খাগড়াছড়ি","sehri":-5,"iftar":-8},{"name":"Khulna","bnName":"খুলনা","sehri":6,"iftar":2},{"name":"Gaibandha","bnName":"গাইবান্ধা","sehri":-1,"iftar":6},{"name":"Gazipur","bnName":"গাজীপুর","sehri":-1,"iftar":0},{"name":"Gopalganj","bnName":"গোপালগঞ্জ","sehri":4,"iftar":1},{"name":"Chattogram","bnName":"চট্টগ্রাম","sehri":-2,"iftar":-8},{"name":"Chandpur","bnName":"চাঁদপুর","sehri":0,"iftar":-2},{"name":"Chapainawabganj","bnName":"চাঁপাইনবাবগঞ্জ","sehri":6,"iftar":10},{"name":"Chuadanga","bnName":"চুয়াডাঙ্গা","sehri":6,"iftar":6},{"name":"Jamalpur","bnName":"জামালপুর","sehri":-2,"iftar":4},{"name":"Joypurhat","bnName":"জয়পুরহাট","sehri":2,"iftar":8},{"name":"Jhalakathi","bnName":"ঝালকাঠি","sehri":3,"iftar":-1},{"name":"Jhenaidah","bnName":"ঝিনাইদহ","sehri":5,"iftar":5},{"name":"Tangail","bnName":"টাঙ্গাইল","sehri":0,"iftar":2},{"name":"Thakurgaon","bnName":"ঠাকুরগাঁও","sehri":2,"iftar":12},{"name":"Dhaka","bnName":"ঢাকা","sehri":0,"iftar":0},{"name":"Dinajpur","bnName":"দিনাজপুর","sehri":2,"iftar":10},{"name":"Naogaon","bnName":"নওগাঁ","sehri":3,"iftar":8},{"name":"Narail","bnName":"নড়াইল","sehri":5,"iftar":2},{"name":"Narsingdi","bnName":"নরসিংদী","sehri":-2,"iftar":-1},{"name":"Natore","bnName":"নাটোর","sehri":4,"iftar":7},{"name":"Narayanganj","bnName":"নারায়ণগঞ্জ","sehri":0,"iftar":-1},{"name":"Nilphamari","bnName":"নীলফামারী","sehri":1,"iftar":10},{"name":"Netrokona","bnName":"নেত্রকোনা","sehri":-5,"iftar":0},{"name":"Noakhali","bnName":"নোয়াখালী","sehri":-1,"iftar":-4},{"name":"Panchagarh","bnName":"পঞ্চগড়","sehri":1,"iftar":12},{"name":"Patuakhali","bnName":"পটুয়াখালী","sehri":4,"iftar":-2},{"name":"Pabna","bnName":"পাবনা","sehri":4,"iftar":5},{"name":"Pirojpur","bnName":"পিরোজপুর","sehri":5,"iftar":0},{"name":"Faridpur","bnName":"ফরিদপুর","sehri":2,"iftar":2},{"name":"Feni","bnName":"ফেনী","sehri":-3,"iftar":-5},{"name":"Bogura","bnName":"বগুড়া","sehri":1,"iftar":6},{"name":"Barguna","bnName":"বরগুনা","sehri":5,"iftar":-2},{"name":"Barisal","bnName":"বরিশাল","sehri":2,"iftar":-2},{"name":"Bagerhat","bnName":"বাগেরহাট","sehri":5,"iftar":1},{"name":"Bandarban","bnName":"বান্দরবান","sehri":-4,"iftar":-10},{"name":"Brahmanbaria","bnName":"ব্রাহ্মণবাড়িয়া","sehri":-4,"iftar":-3},{"name":"Bhola","bnName":"ভোলা","sehri":2,"iftar":-3},{"name":"Magura","bnName":"মাগুরা","sehri":4,"iftar":3},{"name":"Madaripur","bnName":"মাদারীপুর","sehri":2,"iftar":0},{"name":"Manikganj","bnName":"মানিকগঞ্জ","sehri":1,"iftar":2},{"name":"Munshiganj","bnName":"মুন্সিগঞ্জ","sehri":0,"iftar":-1},{"name":"Meherpur","bnName":"মেহেরপুর","sehri":7,"iftar":7},{"name":"Moulvibazar","bnName":"মৌলভীবাজার","sehri":-8,"iftar":-4},{"name":"Mymensingh","bnName":"ময়মনসিংহ","sehri":-3,"iftar":1},{"name":"Jashore","bnName":"যশোর","sehri":6,"iftar":4},{"name":"Rangpur","bnName":"রংপুর","sehri":-1,"iftar":8},{"name":"Rangamati","bnName":"রাঙ্গামাটি","sehri":-4,"iftar":-9},{"name":"Rajbari","bnName":"রাজবাড়ী","sehri":4,"iftar":4},{"name":"Rajshahi","bnName":"রাজশাহী","sehri":5,"iftar":8},{"name":"Lakshmipur","bnName":"লক্ষ্মীপুর","sehri":-1,"iftar":-3},{"name":"Lalmonirhat","bnName":"লালমনিরহাট","sehri":-2,"iftar":7},{"name":"Shariatpur","bnName":"শরীয়তপুর","sehri":2,"iftar":-1},{"name":"Sherpur","bnName":"শেরপুর","sehri":-2,"iftar":3},{"name":"Satkhira","bnName":"সাতক্ষীরা","sehri":8,"iftar":4},{"name":"Sirajganj","bnName":"সিরাজগঞ্জ","sehri":1,"iftar":4},{"name":"Sylhet","bnName":"সিলেট","sehri":-9,"iftar":-4},{"name":"Sunamganj","bnName":"সুনামগঞ্জ","sehri":-7,"iftar":-2},{"name":"Habiganj","bnName":"হবিগঞ্জ","sehri":-6,"iftar":-3}];
+ const bn=s=>String(s).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[+d]);
+ districts.forEach(d=>{let o=document.createElement("option");o.value=d.name;o.textContent=d.bnName;districtEl.append(o)});
+ let selected="Dhaka";try{let saved=localStorage.getItem("dainikPrayerDistrict");if(districts.some(d=>d.name===saved))selected=saved}catch(e){}
  districtEl.value=selected;
- const getToday=()=>{const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",day:"2-digit",month:"2-digit",year:"numeric"}).formatToParts(new Date());const v=k=>p.find(x=>x.type===k).value;return v("day")+"-"+v("month")+"-"+v("year")};
- let tick=null;
- function startCountdown(t){
-  if(tick)clearInterval(tick);
-  const keys=[["ফজর","Fajr"],["যোহর","Dhuhr"],["আসর","Asr"],["মাগরিব","Maghrib"],["এশা","Isha"]];
-  const now=new Date(),parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(now);
-  const val=k=>Number(parts.find(x=>x.type===k).value);
-  const current=val("hour")*3600+val("minute")*60+val("second");
-  let upcoming=keys.map(([name,key])=>({name,sec:Number(t[key].slice(0,2))*3600+Number(t[key].slice(3,5))*60})).find(x=>x.sec>current);
-  let tomorrow=false;if(!upcoming){upcoming={name:"ফজর",sec:Number(t.Fajr.slice(0,2))*3600+Number(t.Fajr.slice(3,5))*60};tomorrow=true}
-  const render=()=>{const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date());const n=k=>Number(p.find(x=>x.type===k).value);let left=upcoming.sec-(n("hour")*3600+n("minute")*60+n("second"));if(tomorrow)left+=86400;if(left<0)left=0;const h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;nextEl.textContent="পরবর্তী ওয়াক্ত: "+upcoming.name+" | বাকি "+bn(String(h).padStart(2,"0"))+":"+bn(String(m).padStart(2,"0"))+":"+bn(String(s).padStart(2,"0"))};
-  render();tick=setInterval(render,1000);
- }
+ let timer=null;
+ const dateToday=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dhaka"}).format(new Date());
+ const dateBn=()=>new Intl.DateTimeFormat("bn-BD",{timeZone:"Asia/Dhaka",dateStyle:"full"}).format(new Date());
+ const parse=v=>{let d=new Date(v);return isNaN(d)?null:d};
+ const shift=(d,n)=>new Date(d.getTime()+n*60000);
+ const time=d=>d?bn(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",hour:"2-digit",minute:"2-digit",hourCycle:"h12"}).format(d).replace(/\s?(am|pm)/i,"")):"—";
  async function load(){
-  const district=districtEl.value;dateEl.textContent="তারিখ: "+new Intl.DateTimeFormat("bn-BD",{timeZone:"Asia/Dhaka",dateStyle:"full"}).format(new Date());
-  timesEl.innerHTML='<div class="prayer-time" style="grid-column:1/-1">সময় লোড হচ্ছে…</div>';nextEl.textContent="পরবর্তী ওয়াক্তের সময় গণনা হচ্ছে…";
+  let place=districts.find(d=>d.name===districtEl.value)||districts.find(d=>d.name==="Dhaka");
+  dateEl.textContent="তারিখ: "+dateBn();timesEl.innerHTML='<div class="prayer-time" style="grid-column:1/-1">সময় লোড হচ্ছে…</div>';nextEl.textContent="ওয়াক্ত শুরু হতে বাকি —";
   try{
-   const url="https://api.aladhan.com/v1/timingsByCity/"+getToday()+"?city="+encodeURIComponent(district)+"&country=Bangladesh&method=1";
-   const res=await fetch(url);if(!res.ok)throw new Error("API unavailable");
-   const json=await res.json();if(json.code!==200||!json.data?.timings)throw new Error("No prayer data");
-   const t=json.data.timings,items=[["ফজর",t.Fajr],["সূর্যোদয়",t.Sunrise],["যোহর",t.Dhuhr],["আসর",t.Asr],["মাগরিব",t.Maghrib],["এশা",t.Isha]];
-   timesEl.innerHTML=items.map(([name,value])=>'<div class="prayer-time"><b>'+name+'</b><span>'+bn(String(value).slice(0,5))+'</span></div>').join("");
-   noteEl.textContent=bnNames[districts.indexOf(district)]+", বাংলাদেশ | হিসাবভিত্তিক সময়সূচী। স্থানীয় মসজিদের জামাতের সময় ভিন্ন হতে পারে।";
-   startCountdown(t);
-   try{localStorage.setItem("dainikPrayerDistrict",district)}catch(e){}
-  }catch(e){timesEl.innerHTML='<div class="prayer-time" style="grid-column:1/-1">সময় পাওয়া যাচ্ছে না। ইন্টারনেট সংযোগ পরীক্ষা করুন।</div>';nextEl.textContent="পরবর্তী ওয়াক্তের সময় পাওয়া যাচ্ছে না।";noteEl.textContent="অনলাইন সেবা সাময়িকভাবে পাওয়া যাচ্ছে না।"}
+   let cache=null;try{cache=JSON.parse(localStorage.getItem("dainikPrayerApiCacheV1")||"null")}catch(e){}
+   let payload=cache&&cache.date===dateToday()?cache.data:null;
+   if(!payload){let res=await fetch("https://services.prothomalo.com/api/prayer-time?v=1",{cache:"no-store"});if(!res.ok)throw Error("API");payload=await res.json();try{localStorage.setItem("dainikPrayerApiCacheV1",JSON.stringify({date:dateToday(),data:payload}))}catch(e){}}
+   let data=payload.data||payload;
+   const keys=["sehri","fajr","dhuhr","asr","maghrib","isha","sunrise","tomorrow_sehri","tomorrow_fajr","tomorrow_sunrise","tomorrow_maghrib","yesterday_isha"],t={};
+   keys.forEach(k=>t[k]=parse(data[k]));if(keys.some(k=>!t[k]))throw Error("Data");
+   const morning=k=>shift(t[k],place.sehri),evening=k=>shift(t[k],place.iftar);
+   const now=new Date(),tomorrowFajr=morning("tomorrow_fajr"),tomorrowSehri=morning("tomorrow_sehri");
+   const prayers=[{name:"ফজর",time:morning("fajr")},{name:new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Dhaka",weekday:"short"}).format(now)==="Fri"?"জুমা":"যোহর",time:morning("dhuhr")},{name:"আসর",time:morning("asr")},{name:"মাগরিব",time:evening("maghrib")},{name:"এশা",time:evening("isha")}];
+   let active=-1,upcoming=null;
+   for(let i=0;i<prayers.length;i++){if(now>=prayers[i].time&&now<(prayers[i+1]?.time||tomorrowFajr))active=i;if(!upcoming&&prayers[i].time>now)upcoming=prayers[i]}
+   if(!upcoming)upcoming={name:"ফজর",time:tomorrowFajr};
+   timesEl.innerHTML=prayers.map((p,i)=>'<div class="prayer-time '+(i===active?'active':'')+'"><b>'+p.name+(i===active?' <small>এখন</small>':'')+'</b><span>'+time(p.time)+'</span></div>').join("");
+   let extra=$("prayerExtras");if(!extra){extra=document.createElement("div");extra.id="prayerExtras";extra.className="prayer-extras";timesEl.after(extra)}
+   const sunrise=morning("sunrise"),iftar=now>evening("maghrib")?shift(t.tomorrow_maghrib,place.iftar):evening("maghrib");
+   extra.innerHTML=[["সূর্যোদয়",sunrise],["সাহ্‌রি শেষ",now>morning("dhuhr")?tomorrowSehri:morning("sehri")],["ইফতার শুরু",iftar]].map(([n,v])=>'<div><b>'+n+'</b><span>'+time(v)+'</span></div>').join("");
+   let current=$("prayerCurrent");if(!current){current=document.createElement("div");current.id="prayerCurrent";current.className="prayer-current";$("nextPrayer").before(current)}
+   current.innerHTML='<span>বর্তমান ওয়াক্ত</span><strong>'+(active>=0?prayers[active].name:"ওয়াক্তের মধ্যবর্তী সময়")+'</strong>';
+   if(timer)clearInterval(timer);
+   const tick=()=>{let left=Math.max(0,Math.floor((upcoming.time-new Date())/1000)),h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;nextEl.textContent="ওয়াক্ত শুরু হতে বাকি "+bn(String(h).padStart(2,"0"))+":"+bn(String(m).padStart(2,"0"))+":"+bn(String(s).padStart(2,"0"))+" | পরবর্তী: "+upcoming.name};
+   tick();timer=setInterval(tick,1000);
+   noteEl.textContent=place.bnName+", বাংলাদেশ | প্রথম আলো প্রকাশিত নামাজের সময় ও জেলার সাহ্‌রি/ইফতার সমন্বয়। স্থানীয় মসজিদের জামাতের সময় ভিন্ন হতে পারে।";
+   try{localStorage.setItem("dainikPrayerDistrict",place.name)}catch(e){}
+  }catch(e){
+   timesEl.innerHTML='<div class="prayer-time" style="grid-column:1/-1">এই মুহূর্তে সময় পাওয়া যাচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন।</div>';
+   let extra=$("prayerExtras");if(extra)extra.innerHTML='<div><b>সূর্যোদয়</b><span>—</span></div><div><b>সাহ্‌রি শেষ</b><span>—</span></div><div><b>ইফতার শুরু</b><span>—</span></div>';
+   nextEl.textContent="ওয়াক্ত শুরু হতে বাকি —";noteEl.textContent="অনলাইন সেবা সাময়িকভাবে পাওয়া যাচ্ছে না। স্থানীয় মসজিদের সময় অনুসরণ করুন.";
+  }
  }
  districtEl.addEventListener("change",load);await load();
 })();
