@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Sitemap: https://abdulmotin1.github.io/dainik-alokito-jonopath/sitemap.xml
