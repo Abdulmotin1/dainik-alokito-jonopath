@@ -377,7 +377,19 @@ body{background:#fff;color:#171717;font-family:Georgia,"Noto Serif Bengali","Sol
 .prayer-sidebar .next-prayer{margin:10px 0 0!important;background:#a90019!important;color:#fff!important;border:0!important;padding:10px!important;font-size:14px!important}
 @media(max-width:720px){.prayer-sidebar .prayer-extras{gap:4px;padding:10px 5px}.prayer-sidebar .prayer-extras b{font-size:10px}.prayer-sidebar .prayer-extras span{font-size:13px}.prayer-sidebar .prayer-current strong{font-size:16px}}
 </style>
-</head>
+
+<style id="PRAYER_MINARET_COFFEE_AND_CIRCULAR_TIMER_V1">
+/* জাতীয় ঈদগাহের মিনার: কফি-কালার জলছাপ */
+.prayer-sidebar .prayer-mosque-art svg g:first-of-type{fill:#4b2e20!important;stroke:#4b2e20!important;opacity:.25!important}
+.prayer-sidebar .prayer-mosque-art svg g:last-of-type{stroke:#4b2e20!important;opacity:.22!important}
+.prayer-sidebar .prayer-mosque-art svg>path{stroke:#4b2e20!important;opacity:.25!important}
+/* পরবর্তী ওয়াক্তের কাউন্টডাউন: লাল গোল ব্যাজ */
+.prayer-sidebar #nextPrayer.next-prayer{width:158px!important;height:158px!important;min-width:158px!important;border-radius:50%!important;margin:14px auto!important;padding:18px 12px!important;background:#b5121b!important;color:#fff!important;border:5px solid #f1c5c8!important;box-shadow:0 0 0 3px #b5121b!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;text-align:center!important;line-height:1.35!important;font-size:13px!important}
+.prayer-sidebar #nextPrayer span{font-size:12px!important;color:#fff!important;font-weight:700!important}
+.prayer-sidebar #nextPrayer strong{font-size:23px!important;letter-spacing:1px!important;color:#fff!important;font-weight:900!important;direction:ltr!important}
+.prayer-sidebar #nextPrayer small{font-size:12px!important;color:#fff!important;font-weight:700!important}
+</style>
+\n</head>
 <body>
 <div class="topline"><nav class="top-menu" aria-label="উপরের বিভাগ মেনু"><a href="#জাতীয়">জাতীয়</a><a href="#আন্তর্জাতিক">আন্তর্জাতিক</a><a href="#রাজনীতি">রাজনীতি</a><a href="#সারাদেশ">সারাদেশ</a><a href="#অর্থনীতি">অর্থনীতি</a><a href="#খেলাধুলা">খেলাধুলা</a><a href="#বিনোদন">বিনোদন</a><a href="#প্রযুক্তি">প্রযুক্তি</a><a href="#শিক্ষা">শিক্ষা</a><a href="#স্বাস্থ্য">স্বাস্থ্য</a></nav></div>
 <header class="mast">
@@ -516,7 +528,7 @@ body{background:#fff;color:#171717;font-family:Georgia,"Noto Serif Bengali","Sol
    let current=$("prayerCurrent");if(!current){current=document.createElement("div");current.id="prayerCurrent";current.className="prayer-current";$("nextPrayer").before(current)}
    current.innerHTML='<span>বর্তমান ওয়াক্ত</span><strong>'+(active>=0?prayers[active].name:"ওয়াক্তের মধ্যবর্তী সময়")+'</strong>';
    if(timer)clearInterval(timer);
-   const tick=()=>{let left=Math.max(0,Math.floor((upcoming.time-new Date())/1000)),h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;nextEl.textContent="ওয়াক্ত শুরু হতে বাকি "+bn(String(h).padStart(2,"0"))+":"+bn(String(m).padStart(2,"0"))+":"+bn(String(s).padStart(2,"0"))+" | পরবর্তী: "+upcoming.name};
+   const tick=()=>{let left=Math.max(0,Math.floor((upcoming.time-new Date())/1000)),h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;nextEl.innerHTML='<span>ওয়াক্ত শুরু হতে বাকি</span><strong>'+bn(String(h).padStart(2,"0"))+':'+bn(String(m).padStart(2,"0"))+':'+bn(String(s).padStart(2,"0"))+'</strong><small>পরবর্তী: '+upcoming.name+'</small>'};
    tick();timer=setInterval(tick,1000);
    noteEl.textContent=place.bnName+", বাংলাদেশ | প্রথম আলো প্রকাশিত নামাজের সময় ও জেলার সাহ্‌রি/ইফতার সমন্বয়। স্থানীয় মসজিদের জামাতের সময় ভিন্ন হতে পারে।";
    try{localStorage.setItem("dainikPrayerDistrict",place.name)}catch(e){}
