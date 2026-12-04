@@ -609,7 +609,7 @@ body{background:#fff;color:#171717;font-family:Georgia,"Noto Serif Bengali","Sol
    let payload=cache&&cache.date===dateToday()?cache.data:null;
    if(!payload){let res=await fetch("https://services.prothomalo.com/api/prayer-time?v=1",{cache:"no-store"});if(!res.ok)throw Error("API");payload=await res.json();try{localStorage.setItem("dainikPrayerApiCacheV1",JSON.stringify({date:dateToday(),data:payload}))}catch(e){}}
    let data=payload.data||payload;
-   const keys=["sehri","fajr","dhuhr","asr","maghrib","isha","sunrise","tomorrow_sehri","tomorrow_fajr","tomorrow_sunrise","tomorrow_maghrib","yesterday_isha"],t={};
+   const keys=["sehri","fajr","dhuhr","asr","maghrib","isha","sunrise","tomorrow_sehri","tomorrow_fajr","tomorrow_maghrib"],t={};
    keys.forEach(k=>t[k]=parse(data[k]));if(keys.some(k=>!t[k]))throw Error("Data");
    const morning=k=>shift(t[k],place.sehri),evening=k=>shift(t[k],place.iftar);
    const now=new Date(),tomorrowFajr=morning("tomorrow_fajr"),tomorrowSehri=morning("tomorrow_sehri");
@@ -636,7 +636,7 @@ body{background:#fff;color:#171717;font-family:Georgia,"Noto Serif Bengali","Sol
  }
  districtEl.addEventListener("change",load);await load();
 })();
-</script>>
+</script>
 <script>
 let currentSlide=0;const slides=document.querySelectorAll('.slide');
 function showSlide(n){slides[currentSlide].classList.remove('active');currentSlide=(n+slides.length)%slides.length;slides[currentSlide].classList.add('active')}
