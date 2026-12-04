@@ -334,4 +334,103 @@ window.setInterval(updateBanglaClock,1000);
 })();
 </script>
 
+
+<style id="DAINIK_SHARE_LINKS_V1">
+.article-card{background:#fff;border:1px solid #e5e5e5;padding:18px;margin:14px 0}
+.article-card h2{font-size:21px;line-height:1.55;margin:0 0 7px}
+.article-card p{margin:7px 0;color:#444}
+.article-meta{font-size:13px;color:#777;margin:5px 0 10px}
+.article-photo{display:block;width:100%;max-height:420px;object-fit:contain;background:#f5f5f5;margin:12px 0}
+.share-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px;padding-top:10px;border-top:1px solid #eee}
+.share-row a,.share-row button{display:inline-block;border:0;border-radius:4px;padding:8px 12px;font:700 13px Arial,sans-serif;color:#fff;cursor:pointer;text-decoration:none}
+.share-fb{background:#1877f2}.share-wa{background:#168b4b}.share-tg{background:#229ed9}.share-copy{background:#555}.share-native{background:#a90019}
+.article-body{white-space:pre-wrap;line-height:1.9;font-size:17px;color:#222}
+.article-back{display:inline-block;margin:8px 0;color:#a90019;font-weight:bold}
+.share-note{font-size:12px;color:#777;margin-top:6px}
+</style>
+<script>
+/* DAINIK_SHARE_LINKS_V1: live news list, unique article URLs and social sharing */
+(function(){
+ const SUPABASE_URL="https://fltgxtxfkpckxjxhrgkx.supabase.co";
+ const SUPABASE_KEY="sb_publishable_gCjjPAN5d0CdxbtbGQv_RA_AN3GvYfN";
+ if(!window.supabase)return;
+ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ const main=document.querySelector("main.container");
+ if(!main)return;
+ const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+ const urlFor=p=>location.origin+location.pathname+"?news="+encodeURIComponent(p.id);
+ function shareMarkup(p){
+  const link=urlFor(p),title=p.title||"দৈনিক আলোকিত জনপথ";
+  const encodedUrl=encodeURIComponent(link),encodedText=encodeURIComponent(title+" — দৈনিক আলোকিত জনপথ");
+  return '<div class="share-row" aria-label="সংবাদ শেয়ার">'+
+   '<a class="share-fb" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u='+encodedUrl+'">Facebook</a>'+
+   '<a class="share-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodedText+'%20'+encodedUrl+'">WhatsApp</a>'+
+   '<a class="share-tg" target="_blank" rel="noopener noreferrer" href="https://t.me/share/url?url='+encodedUrl+'&text='+encodedText+'">Telegram</a>'+
+   '<button class="share-copy" type="button" data-copy="'+esc(link)+'">লিংক কপি</button>'+
+   '<button class="share-native" type="button" data-native="'+esc(link)+'" data-title="'+esc(title)+'">Share</button>'+
+   '</div>';
+ }
+ function wireShare(root){
+  root.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{
+   const link=b.getAttribute("data-copy");
+   try{await navigator.clipboard.writeText(link);b.textContent="কপি হয়েছে ✓"}
+   catch(e){const t=document.createElement("textarea");t.value=link;document.body.append(t);t.select();try{document.execCommand("copy");b.textContent="কপি হয়েছে ✓"}catch(_){b.textContent="কপি হয়নি"}t.remove()}
+   setTimeout(()=>b.textContent="লিংক কপি",1800);
+  });
+  root.querySelectorAll("[data-native]").forEach(b=>b.onclick=async()=>{
+   const link=b.getAttribute("data-native"),title=b.getAttribute("data-title");
+   if(navigator.share){try{await navigator.share({title,text:title,url:link})}catch(e){}}
+   else{try{await navigator.clipboard.writeText(link);b.textContent="লিংক কপি হয়েছে";setTimeout(()=>b.textContent="Share",1800)}catch(e){window.prompt("সংবাদ লিংক কপি করুন",link)}}
+  });
+ }
+ function card(p){
+  const article=document.createElement("article");article.className="article-card";
+  article.innerHTML='<div class="article-meta">'+esc(p.category||"সংবাদ")+' • '+esc(p.published_at?new Date(p.published_at).toLocaleDateString("bn-BD",{timeZone:"Asia/Dhaka"}):"")+'</div>'+
+   '<h2><a href="'+esc(urlFor(p))+'">'+esc(p.title)+'</a></h2>'+
+   (p.image_url?'<a href="'+esc(urlFor(p))+'"><img class="article-photo" loading="lazy" src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'"></a>':'')+
+   '<p>'+esc(p.summary||"")+'</p><a class="article-back" href="'+esc(urlFor(p))+'">বিস্তারিত পড়ুন →</a>'+shareMarkup(p);
+  wireShare(article);return article;
+ }
+ function renderLists(posts){
+  const latest=main.querySelector(".latest-list");
+  if(latest){latest.replaceChildren();posts.slice(0,12).forEach(p=>latest.append(card(p)))}
+  const side=main.querySelector(".side-news");
+  if(side){side.replaceChildren();posts.slice(0,5).forEach(p=>{const d=document.createElement("div");d.className="mini";d.innerHTML='<div class="thumb">📰</div><div><b><a href="'+esc(urlFor(p))+'">'+esc(p.title)+'</a></b><span class="muted">'+esc(p.category||"সংবাদ")+'</span></div>';side.append(d)})}
+  main.querySelectorAll(".cat-section").forEach(section=>{
+   const heading=section.querySelector(".section-title");const category=heading?heading.textContent.trim():"";
+   const found=posts.filter(p=>p.category===category);
+   const old=section.querySelector(".placeholder");if(old)old.remove();
+   let list=section.querySelector(".category-news");if(!list){list=document.createElement("div");list.className="category-news";section.append(list)}
+   list.replaceChildren();
+   if(!found.length){const empty=document.createElement("div");empty.className="placeholder";empty.textContent="এই বিভাগে এখনো সংবাদ প্রকাশিত হয়নি।";list.append(empty)}
+   else found.slice(0,5).forEach(p=>list.append(card(p)));
+  });
+  const first=posts[0];
+  const slides=main.querySelectorAll(".slide");
+  if(first&&slides.length){slides[0].innerHTML='<span class="tag">'+esc(first.category||"প্রধান সংবাদ")+'</span><h2><a style="color:inherit" href="'+esc(urlFor(first))+'">'+esc(first.title)+'</a></h2><p>'+esc(first.summary||"বিস্তারিত পড়ুন")+'</p>'+shareMarkup(first);wireShare(slides[0])}
+ }
+ function renderDetail(p){
+  main.querySelectorAll(".lead-grid,.layout,.welcome").forEach(el=>el.style.display="none");
+  const detail=document.createElement("article");detail.className="article-card";
+  detail.innerHTML='<a class="article-back" href="./">← প্রচ্ছদে ফিরে যান</a><div class="article-meta">'+esc(p.category||"সংবাদ")+' • '+esc(p.published_at?new Date(p.published_at).toLocaleString("bn-BD",{timeZone:"Asia/Dhaka"}):"")+'</div><h1>'+esc(p.title)+'</h1>'+
+   (p.image_url?'<img class="article-photo" src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'">':'')+
+   (p.summary?'<p><b>'+esc(p.summary)+'</b></p>':'')+'<div class="article-body">'+esc(p.content)+'</div>'+shareMarkup(p);
+  main.prepend(detail);wireShare(detail);document.title=p.title+" | দৈনিক আলোকিত জনপথ";
+  const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href=urlFor(p);
+ }
+ async function loadNews(){
+  const id=new URLSearchParams(location.search).get("news");
+  if(id){
+   const {data,error}=await db.from("news_posts").select("id,title,slug,category,summary,content,image_url,published_at,status").eq("id",id).eq("status","published").maybeSingle();
+   if(error||!data){main.innerHTML='<section class="article-card"><h2>সংবাদটি পাওয়া যায়নি</h2><a class="article-back" href="./">প্রচ্ছদে ফিরে যান</a></section>';return}
+   renderDetail(data);return;
+  }
+  const {data,error}=await db.from("news_posts").select("id,title,slug,category,summary,content,image_url,published_at,status").eq("status","published").order("published_at",{ascending:false}).limit(60);
+  if(error){console.warn("News load error",error.message);return}
+  if(data&&data.length)renderLists(data);
+ }
+ loadNews();
+})();
+</script>
+
 </body></html>
