@@ -163,19 +163,29 @@ function updateBanglaClock(){
  const e=document.getElementById('englishDate');
  const local=document.getElementById('bdLocal');
  const clock=document.getElementById('liveClock');
- const parts=(locale,options)=>new Intl.DateTimeFormat(locale,options).formatToParts(now);
- const val=(list,type)=>{const x=list.find(p=>p.type===type);return x?x.value:''};
- try{
-  const bp=parts('bn-BD-u-ca-beng',{timeZone:zone,day:'numeric',month:'long',year:'numeric'});
-  if(b)b.textContent='বাংলা মাস: '+val(bp,'month')+' | বাংলা তারিখ: '+val(bp,'day')+' | বাংলা সাল: '+val(bp,'year');
- }catch(err){
-  try{if(b)b.textContent='বাংলা তারিখ: '+new Intl.DateTimeFormat('bn-BD-u-ca-beng',{timeZone:zone,dateStyle:'full'}).format(now);}
-  catch(e2){if(b)b.textContent='বাংলা তারিখ দেখানো যাচ্ছে না';}
+ function dhakaParts(){
+  const p=new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now);
+  const get=t=>{const x=p.find(v=>v.type===t);return x?Number(x.value):0;};
+  return {year:get('year'),month:get('month'),day:get('day')};
  }
  try{
-  const ep=parts('bn-BD',{timeZone:zone,weekday:'long',day:'2-digit',month:'long',year:'numeric'});
-  if(e)e.textContent='ইংরেজি মাস: '+val(ep,'month')+' | ইংরেজি তারিখ: '+val(ep,'day')+' | দিন: '+val(ep,'weekday')+' | ইংরেজি সাল: '+val(ep,'year');
- }catch(err){if(e)e.textContent='ইংরেজি তারিখ লোড হচ্ছে না';}
+  const d=dhakaParts();
+  const thisYear=d.month>4||(d.month===4&&d.day>=14)?d.year:d.year-1;
+  const startDate=Date.UTC(thisYear,3,14);
+  const currentDate=Date.UTC(d.year,d.month-1,d.day);
+  let remaining=Math.floor((currentDate-startDate)/86400000);
+  const leapNext=((thisYear+1)%4===0&&((thisYear+1)%100!==0||(thisYear+1)%400===0));
+  const names=['বৈশাখ','জ্যৈষ্ঠ','আষাঢ়','শ্রাবণ','ভাদ্র','আশ্বিন','কার্তিক','অগ্রহায়ণ','পৌষ','মাঘ','ফাল্গুন','চৈত্র'];
+  const lengths=[31,31,31,31,31,30,30,30,30,30,leapNext?30:29,30];
+  let mi=0;
+  while(mi<11&&remaining>=lengths[mi]){remaining-=lengths[mi];mi++;}
+  const bnDigits=n=>String(n).replace(/\\d/g,x=>'০১২৩৪৫৬৭৮৯'[Number(x)]);
+  if(b)b.textContent='বাংলা মাস: '+names[mi]+' | বাংলা তারিখ: '+bnDigits(remaining+1)+' | বাংলা সাল: '+bnDigits(thisYear-593);
+ }catch(err){if(b)b.textContent='বাংলা তারিখ গণনা করা যাচ্ছে না';}
+ try{
+  const ep=new Intl.DateTimeFormat('en-GB',{timeZone:zone,weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(now);
+  if(e)e.textContent='English date: '+ep;
+ }catch(err){if(e)e.textContent='English date unavailable';}
  if(local)local.textContent='বাংলাদেশের স্থানীয় সময়: ঢাকা (UTC+৬)';
  try{
   if(clock)clock.textContent='লাইভ ঘড়ি: '+new Intl.DateTimeFormat('bn-BD',{timeZone:zone,hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}).format(now);
