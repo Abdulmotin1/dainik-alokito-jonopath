@@ -179,7 +179,7 @@ function updateBanglaClock(){
   const lengths=[31,31,31,31,31,30,30,30,30,30,leapNext?30:29,30];
   let mi=0;
   while(mi<11&&remaining>=lengths[mi]){remaining-=lengths[mi];mi++;}
-  const bnDigits=n=>String(n).replace(/\\d/g,x=>'০১২৩৪৫৬৭৮৯'[Number(x)]);
+  const bnDigits=n=>String(n).replace(/\d/g,x=>'০১২৩৪৫৬৭৮৯'[Number(x)]);
   if(b)b.textContent='বাংলা মাস: '+names[mi]+' | বাংলা তারিখ: '+bnDigits(remaining+1)+' | বাংলা সাল: '+bnDigits(thisYear-593);
  }catch(err){if(b)b.textContent='বাংলা তারিখ গণনা করা যাচ্ছে না';}
  try{
