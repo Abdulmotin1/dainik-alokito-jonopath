@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="দৈনিক আলোকিত জনপথ — সত্যের পথে, মানুষের পাশে। সারা বাংলাদেশের সংবাদ।">
+<meta name="description" content="দৈনিক আলোকিত জনপথ — সত্যের পথে, জনতার সাথে। সারা বাংলাদেশের সংবাদ।">
 <meta name="theme-color" content="#087a3d">
 <title>দৈনিক আলোকিত জনপথ | সত্যের পথে, মানুষের পাশে</title>
 <style>
@@ -27,93 +27,49 @@
 .photo-dots button.active{background:#fff;transform:scale(1.3)}
 @media(max-width:720px){.photo-carousel{padding:0 9px;margin-top:10px}.photo-stage{height:220px}.photo-caption{left:14px;bottom:14px}.photo-controls button{width:34px;height:34px}}
 
+
+/* Newspaper-style three-photo masthead */
+.topline{justify-content:center;text-align:center;background:#073f24;min-height:30px}
+.mast{padding:12px 10px 14px;border-bottom:3px solid #df1725}
+.mast .brand{display:block}
+.mast .logo{font-size:clamp(30px,6.3vw,64px);letter-spacing:-1.5px}
+.mast .slogan{font-size:clamp(16px,2.5vw,25px);color:#fff;background:#d91522;display:table;margin:8px auto 0;padding:2px 28px;border-radius:2px;font-weight:800}
+.header-scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:clamp(145px,29vw,340px);overflow:hidden;background:#164c2c}
+.header-scenes .scene{min-width:0;overflow:hidden}
+.header-scenes img{width:100%;height:100%;display:block;object-fit:cover}
+.banner-meta{background:#061e58;color:#fff;padding:9px 12px;border-bottom:4px solid #d91522}
+.banner-meta .live-info{max-width:1200px;margin:auto;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:5px 18px;text-align:center;line-height:1.5;font-size:clamp(12px,1.6vw,16px);font-weight:700}
+.banner-meta .live-info span{white-space:normal}
+.banner-meta .live-info span+span:before{content:"|";color:#f6d36a;margin-right:14px}
+.banner-meta .live-info .clock{color:#ffe18a;font-variant-numeric:tabular-nums}
+@media(max-width:720px){.mast{padding:10px 6px}.mast .logo{font-size:clamp(26px,7.2vw,39px)}.mast .slogan{font-size:15px;padding:2px 15px}.header-scenes{height:145px}.banner-meta{padding:8px 6px}.banner-meta .live-info{gap:3px 8px;font-size:11px}.banner-meta .live-info span+span:before{margin-right:6px}}
 </style>
 </head>
 <body>
-<div class="topline"><span>দৈনিক আলোকিত জনপথ</span><div class="live-info" aria-label="বাংলা মাস, বাংলা তারিখ ও সাল, ইংরেজি মাস, ইংরেজি তারিখ, বাংলাদেশ সময় ও লাইভ ঘড়ি"><span id="banglaMonth">বাংলা মাস লোড হচ্ছে...</span><span id="banglaDate">বাংলা তারিখ ও সাল লোড হচ্ছে...</span><span id="englishMonth">ইংরেজি মাস লোড হচ্ছে...</span><span id="englishDate">ইংরেজি তারিখ লোড হচ্ছে...</span><span id="bdLocal">বাংলাদেশ সময়: ঢাকা (UTC+৬)</span><span class="clock" id="liveClock">লাইভ ঘড়ি লোড হচ্ছে...</span></div></div>
+<div class="topline"><span>অনলাইন বাংলা সংবাদপত্র</span></div>
 <header class="mast">
  <div class="brand">
-  <svg viewBox="0 0 100 100" role="img" aria-label="বাংলাদেশের মানচিত্র ও সূর্যের প্রতীক">
-   <circle cx="50" cy="50" r="46" fill="#e9f6eb" stroke="#087a3d" stroke-width="3"/>
-   <g stroke="#df1725" stroke-width="3" stroke-linecap="round"><path d="M50 7v12M50 81v12M7 50h12M81 50h12M19 19l9 9M72 72l9 9M81 19l-9 9M28 72l-9 9"/></g>
-   <circle cx="50" cy="50" r="19" fill="#df1725"/>
-   <path d="M39 31l8-5 7 4 1 8 8 4-3 8 5 7-8 6-2 10-9-3-5-8-9-4 3-9-4-7 6-5z" fill="#087a3d" stroke="#fff" stroke-width="1.5"/>
-  </svg>
-  <div><div class="logo">দৈনিক <span>আলোকিত জনপথ</span></div><div class="slogan">সত্যের পথে, মানুষের পাশে।</div></div>
+  <div><div class="logo">দৈনিক <span>আলোকিত জনপথ</span></div><div class="slogan">সত্যের পথে, জনতার সাথে</div></div>
  </div>
- <form class="search" action="https://www.google.com/search" method="get"><input name="q" aria-label="সংবাদ খুঁজুন" placeholder="সংবাদ খুঁজুন..." required><input type="hidden" name="sitesearch" value="abdulmotin1.github.io/dainik-alokito-jonopath"><button type="submit">খুঁজুন</button></form>
 </header>
-<section class="hero-banner" aria-label="মেঘনা নদীর সেতু, বিজয় স্মৃতিভাস্কর্য ও সবুজ ধানক্ষেতের ব্যানার">
- <svg class="bridge-art" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <defs>
-   <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#70b9dc"/><stop offset=".62" stop-color="#d8edf0"/><stop offset="1" stop-color="#f7e6b8"/></linearGradient>
-   <linearGradient id="water" x2="0" y2="1"><stop stop-color="#5eb8c4"/><stop offset="1" stop-color="#17677c"/></linearGradient>
-   <linearGradient id="paddy" x2="0" y2="1"><stop stop-color="#b8d95a"/><stop offset="1" stop-color="#286b35"/></linearGradient>
-   <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#e9e2cf"/><stop offset="1" stop-color="#8e8877"/></linearGradient>
-  </defs>
-  <rect width="1600" height="300" fill="url(#sky)"/>
-  <circle cx="1320" cy="54" r="34" fill="#ffe8a2" opacity=".95"/>
-  <path d="M0 132Q170 95 350 126T700 120T1050 126T1350 112T1600 121V300H0Z" fill="#568b59"/>
-  <path d="M0 155Q240 135 470 158T920 151T1330 155T1600 146V300H0Z" fill="url(#water)"/>
-  <g opacity=".42" stroke="#d5f5e9" stroke-width="3" fill="none"><path d="M0 195q180-18 360 0t360 0t360 0t520-3"/><path d="M0 222q180-15 360 0t360 0t360 0t520-3"/></g>
-  <!-- Meghna bridge deck and pylons -->
-  <path d="M0 119Q260 111 500 119T1000 118T1600 115" fill="none" stroke="#4d5550" stroke-width="11"/>
-  <path d="M0 125H1600" stroke="#eee9d9" stroke-width="5"/>
-  <g fill="#58645d" stroke="#35483f" stroke-width="3">
-   <path d="M365 121V23h38v98zM355 26h58v10h-58z"/>
-   <path d="M1045 119V20h40v99zM1035 23h60v10h-60z"/>
-  </g>
-  <g fill="none" stroke="#f5f0df" stroke-width="3">
-   <path d="M384 25L0 121M384 25L180 121M384 25L570 121M384 25L760 121"/>
-   <path d="M1065 22L760 119M1065 22L930 119M1065 22L1240 118M1065 22L1600 115"/>
-  </g>
-  <g stroke="#53645b" stroke-width="5" fill="none"><path d="M0 113q180-12 365 4t340 0t340 0t555-3"/></g>
-  <!-- distant green banks -->
-  <path d="M0 168q170-30 330 0t350-2t360 0t560-4v138H0z" fill="#538d45"/>
-  <!-- stylized victory memorial on the right -->
-  <g transform="translate(1370 123)">
-   <path d="M-75 80h150l-12-14h-126z" fill="#6f6c60"/>
-   <path d="M-54 66l15-46 20-18 19-30 19 30 20 18 15 46z" fill="url(#stone)" stroke="#766f62" stroke-width="3"/>
-   <path d="M-19-29h38v-24h-38z" fill="#d7d0bd" stroke="#766f62" stroke-width="2"/>
-   <path d="M-9-53v-17h18v17z" fill="#c9c1ae"/>
-   <path d="M-37 23h74M-46 43h92" stroke="#9a927f" stroke-width="4"/>
-  </g>
-  <!-- paddy fields and rice plants in foreground -->
-  <path d="M0 232q220-45 440 2t450-2t710-4v72H0z" fill="url(#paddy)"/>
-  <path d="M0 266q250-36 500 0t500-1t600-3" fill="none" stroke="#d4e77a" stroke-width="5" opacity=".8"/>
-  <g fill="none" stroke="#dce98a" stroke-width="3" stroke-linecap="round">
-   <path d="M70 300q-5-43 11-65m-11 65q-24-29-30-48m30 48q22-29 30-50m130 50q-6-44 10-68m-10 68q-22-28-30-48m30 48q22-27 31-49"/>
-   <path d="M1190 300q-5-43 11-65m-11 65q-24-29-30-48m30 48q22-29 30-50m150 50q-6-44 10-68m-10 68q-22-28-30-48m30 48q22-27 31-49"/>
-  </g>
-  <path d="M0 292q180-18 360 0t360 0t360 0t520-2v10H0z" fill="#245d2e"/>
- </svg>
- <div class="banner-copy"><h1>বাংলার মানুষের কথা</h1><p>সারা বাংলাদেশের প্রতিদিনের সংবাদ</p></div>
+<section class="header-scenes" aria-label="ভৈরবের সেতু, দুর্জয় ভাস্কর্য ও সবুজ ধানক্ষেত">
+ <div class="scene"><img src="https://en.ntvbd.com/sites/default/files/styles/big_3/public/images/2017/11/04/photo-1509775175.jpg?itok=mXLW7q7_&timestamp=1573118385" alt="ভৈরবের মেঘনা সেতু"></div>
+ <div class="scene"><img src="https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bhairab-kishoreganj/2024/12/0ac833ae32ba4ab49251da6e03c504e2.jpg" alt="দুর্জয় ভৈরব ভাস্কর্য"></div>
+ <div class="scene"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85" alt="সবুজ ধানক্ষেত ও গ্রামবাংলা"></div>
 </section>
+<div class="banner-meta">
+ <div class="live-info" aria-label="বাংলা তারিখ, ইংরেজি তারিখ ও বাংলাদেশ সময়">
+  <span id="banglaMonth">বাংলা মাস লোড হচ্ছে...</span>
+  <span id="banglaDate">বাংলা তারিখ ও সাল লোড হচ্ছে...</span>
+  <span id="englishMonth">ইংরেজি মাস লোড হচ্ছে...</span>
+  <span id="englishDate">ইংরেজি তারিখ লোড হচ্ছে...</span>
+  <span id="bdLocal">বাংলাদেশ সময়: ঢাকা (UTC+৬)</span>
+  <span class="clock" id="liveClock">লাইভ ঘড়ি লোড হচ্ছে...</span>
+ </div>
+</div>
 <nav class="nav" aria-label="প্রধান মেনু"><div class="menu">
 <a href="./">প্রচ্ছদ</a><a href="#জাতীয়">জাতীয়</a><a href="#আন্তর্জাতিক">আন্তর্জাতিক</a><a href="#রাজনীতি">রাজনীতি</a><a href="#সারাদেশ">সারাদেশ</a><a href="#অর্থনীতি">অর্থনীতি</a><a href="#খেলাধুলা">খেলাধুলা</a><a href="#বিনোদন">বিনোদন</a><a href="#প্রযুক্তি">প্রযুক্তি</a><a href="#শিক্ষা">শিক্ষা</a><a href="#স্বাস্থ্য">স্বাস্থ্য</a>
 </div></nav>
-<section class="photo-carousel" aria-label="বাংলার গ্রামীণ জনপদের ছবি">
- <div class="photo-stage" id="photoStage">
-  <article class="photo-slide active">
-   <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=85" alt="সবুজ ধানক্ষেত ও বাংলার গ্রামীণ প্রকৃতি">
-   <div class="photo-caption"><strong>সবুজে ঘেরা বাংলার জনপদ</strong><span>গ্রামবাংলার প্রকৃতি ও মানুষের জীবন</span></div>
-  </article>
-  <article class="photo-slide">
-   <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1600&q=85" alt="নদীর বিস্তৃত জলরাশি">
-   <div class="photo-caption"><strong>নদী ও নৌকার বাংলাদেশ</strong><span>নদীমাতৃক বাংলার চিরচেনা রূপ</span></div>
-  </article>
-  <article class="photo-slide">
-   <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1600&q=85" alt="সবুজ গাছপালায় ঘেরা প্রাকৃতিক পথ">
-   <div class="photo-caption"><strong>গ্রামীণ পথ, সবুজের ছোঁয়া</strong><span>প্রকৃতির মাঝে বাংলার জনপদ</span></div>
-  </article>
-  <article class="photo-slide">
-   <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=85" alt="সবুজ প্রান্তর ও দূরের পাহাড়ি প্রাকৃতিক দৃশ্য">
-   <div class="photo-caption"><strong>বাংলার অপরূপ প্রাকৃতিক দৃশ্য</strong><span>দেশের নানা প্রান্তের ছবি</span></div>
-  </article>
- </div>
- <div class="photo-controls"><button type="button" aria-label="আগের ছবি" onclick="movePhoto(-1)">‹</button><button type="button" aria-label="পরের ছবি" onclick="movePhoto(1)">›</button></div>
- <div class="photo-dots" aria-label="ছবি নির্বাচন"><button class="active" type="button" aria-label="প্রথম ছবি" onclick="showPhoto(0)"></button><button type="button" aria-label="দ্বিতীয় ছবি" onclick="showPhoto(1)"></button><button type="button" aria-label="তৃতীয় ছবি" onclick="showPhoto(2)"></button><button type="button" aria-label="চতুর্থ ছবি" onclick="showPhoto(3)"></button></div>
-</section>
 <div class="breaking"><strong>ব্রেকিং নিউজ</strong><div class="ticker">দৈনিক আলোকিত জনপথের সর্বশেষ সংবাদ জানতে আমাদের সঙ্গে থাকুন।</div></div>
 <main class="container">
 <section class="welcome"><h2>স্বাগতম</h2><p>দৈনিক আলোকিত জনপথে আপনাকে স্বাগতম। সত্যের পথে, মানুষের পাশে—সারা বাংলাদেশের খবর জানতে আমাদের সঙ্গে থাকুন।</p></section>
@@ -145,7 +101,7 @@
 <a href="#জাতীয়">জাতীয়</a><a href="#আন্তর্জাতিক">আন্তর্জাতিক</a><a href="#রাজনীতি">রাজনীতি</a><a href="#সারাদেশ">সারাদেশ</a><a href="#অর্থনীতি">অর্থনীতি</a><a href="#খেলাধুলা">খেলাধুলা</a><a href="#বিনোদন">বিনোদন</a><a href="#প্রযুক্তি">প্রযুক্তি</a><a href="#শিক্ষা">শিক্ষা</a><a href="#স্বাস্থ্য">স্বাস্থ্য</a>
 </div></aside>
 </div></main>
-<footer class="footer"><h2>দৈনিক আলোকিত জনপথ</h2><p>সত্যের পথে, মানুষের পাশে।</p><p>পরিচিতি: সারা বাংলাদেশ</p><small>© দৈনিক আলোকিত জনপথ — সর্বস্বত্ব সংরক্ষিত</small></footer>
+<footer class="footer"><h2>দৈনিক আলোকিত জনপথ</h2><p>সত্যের পথে, জনতার সাথে।</p><p>পরিচিতি: সারা বাংলাদেশ</p><small>© দৈনিক আলোকিত জনপথ — সর্বস্বত্ব সংরক্ষিত</small></footer>
 <script>
 let currentSlide=0;const slides=document.querySelectorAll('.slide');
 function showSlide(n){slides[currentSlide].classList.remove('active');currentSlide=(n+slides.length)%slides.length;slides[currentSlide].classList.add('active')}
