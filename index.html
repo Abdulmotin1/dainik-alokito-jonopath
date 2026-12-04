@@ -30,7 +30,7 @@
 </style>
 </head>
 <body>
-<div class="topline"><span>দৈনিক আলোকিত জনপথ</span><div class="live-info" aria-label="বাংলা তারিখ, ইংরেজি তারিখ ও বাংলাদেশ সময়"><span id="banglaDate">বাংলা তারিখ লোড হচ্ছে...</span><span id="englishDate">English date loading...</span><span class="clock" id="bdClock">বাংলাদেশ সময় লোড হচ্ছে...</span></div></div>
+<div class="topline"><span>দৈনিক আলোকিত জনপথ</span><div class="live-info" aria-label="বাংলা তারিখ, ইংরেজি তারিখ, বাংলাদেশ স্থানীয় সময় ও লাইভ ঘড়ি"><span id="banglaDate">বাংলা মাস, তারিখ ও সাল লোড হচ্ছে...</span><span id="englishDate">ইংরেজি তারিখ লোড হচ্ছে...</span><span id="bdLocal">বাংলাদেশের স্থানীয় সময়: ঢাকা (UTC+৬)</span><span class="clock" id="liveClock">লাইভ ঘড়ি লোড হচ্ছে...</span></div></div>
 <header class="mast">
  <div class="brand">
   <svg viewBox="0 0 100 100" role="img" aria-label="বাংলাদেশের মানচিত্র ও সূর্যের প্রতীক">
@@ -139,20 +139,20 @@ function updateBanglaClock(){
  const zone='Asia/Dhaka';
  const b=document.getElementById('banglaDate');
  const e=document.getElementById('englishDate');
- const t=document.getElementById('bdClock');
+ const local=document.getElementById('bdLocal');
+ const clock=document.getElementById('liveClock');
  try {
-  const bd=new Intl.DateTimeFormat('bn-BD-u-ca-beng',{timeZone:zone,day:'numeric',month:'long',year:'numeric'}).format(now);
-  if(b) b.textContent='বাংলা তারিখ: '+bd;
+  if(b) b.textContent='বাংলা তারিখ: '+new Intl.DateTimeFormat('bn-BD-u-ca-beng',{timeZone:zone,day:'numeric',month:'long',year:'numeric'}).format(now);
  } catch(err) {
-  try { if(b) b.textContent='বাংলা তারিখ: '+new Intl.DateTimeFormat('bn-BD',{timeZone:zone,day:'numeric',month:'long',year:'numeric'}).format(now); }
-  catch(e2) { if(b) b.textContent='বাংলা তারিখ দেখানো যাচ্ছে না'; }
+  if(b) b.textContent='বাংলা তারিখ: '+new Intl.DateTimeFormat('bn-BD',{timeZone:zone,day:'numeric',month:'long',year:'numeric'}).format(now);
  }
  try {
   if(e) e.textContent='ইংরেজি তারিখ: '+new Intl.DateTimeFormat('en-GB',{timeZone:zone,weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(now);
- } catch(err) { if(e) e.textContent='English date unavailable'; }
+ } catch(err) { if(e) e.textContent='ইংরেজি তারিখ দেখানো যাচ্ছে না'; }
+ if(local) local.textContent='বাংলাদেশের স্থানীয় সময়: ঢাকা (UTC+৬)';
  try {
-  if(t) t.textContent='বাংলাদেশ সময়: '+new Intl.DateTimeFormat('bn-BD',{timeZone:zone,hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}).format(now);
- } catch(err) { if(t) t.textContent='বাংলাদেশ সময়: '+now.toLocaleTimeString('bn-BD'); }
+  if(clock) clock.textContent='লাইভ ঘড়ি: '+new Intl.DateTimeFormat('bn-BD',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(now);
+ } catch(err) { if(clock) clock.textContent='লাইভ ঘড়ি: '+now.toLocaleTimeString('bn-BD'); }
 }
 updateBanglaClock();
 setInterval(updateBanglaClock,1000);
