@@ -52,11 +52,11 @@ const id=$("postId").value;const result=id?await db.from("news_posts").update(ro
 $("newsForm").onsubmit=e=>{e.preventDefault();save("published")};$("draftBtn").onclick=()=>save("draft");
 $("signupBtn").onclick=async()=>{const email=$("email").value.trim().toLowerCase(),password=$("password").value;if(email!=="abdulmotin618@gmail.com"){message("loginMsg","শুধু নির্ধারিত Admin ইমেইল ব্যবহার করুন।",true);return}if(password.length<8){message("loginMsg","কমপক্ষে ৮ অক্ষরের একটি পাসওয়ার্ড দিন।",true);return}const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin+window.location.pathname}});if(error){message("loginMsg","অ্যাকাউন্ট তৈরি হয়নি: "+error.message,true);return}if(data.session){await showApp()}else{message("loginMsg","নিবন্ধন হয়েছে। আপনার ইমেইলে আসা confirmation লিংকে চাপুন, তারপর এই পেজে ফিরে লগইন করুন।")}};
 $("loginForm").onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error){message("loginMsg","লগইন হয়নি: "+error.message,true);return}await showApp()};
-async function showApp(){try{if(!(await isAdmin())){const {error:claimError}=await db.rpc("claim_news_admin");if(claimError)throw claimError}if(await isAdmin()){loginCard.classList.add("hidden");app.classList.remove("hidden");await refresh()}else{await db.auth.signOut();message("loginMsg","এই ইমেইলটি Admin হিসেবে অনুমোদিত নয়।",true)}}catch(e){await db.auth.signOut();message("loginMsg","Admin সেটআপ হয়নি: "+e.message,true)}}
+async function showApp(){try{if(!(await isAdmin())){const {error:claimError}=await db.rpc("claim_news_admin");if(claimError)throw claimError}if(await isAdmin()){loginCard.classList.add("hidden");app.classList.remove("hidden");await refresh();if(window.loadAdvertisementAdmin)await window.loadAdvertisementAdmin()}else{await db.auth.signOut();message("loginMsg","এই ইমেইলটি Admin হিসেবে অনুমোদিত নয়।",true)}}catch(e){await db.auth.signOut();message("loginMsg","Admin সেটআপ হয়নি: "+e.message,true)}}
 $("logout").onclick=async()=>{await db.auth.signOut();app.classList.add("hidden");loginCard.classList.remove("hidden")};
 db.auth.getSession().then(({data})=>{if(data.session)showApp()});
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-
+</script>
 <script>
 (function(){
  const $=id=>document.getElementById(id);
@@ -75,5 +75,4 @@ if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.ser
  resetAd();
  window.loadAdvertisementAdmin=loadAds;
 })();
-</script>
 </script></body></html>
