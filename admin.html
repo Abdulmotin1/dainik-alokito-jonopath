@@ -36,6 +36,7 @@
 const SUPABASE_URL="https://fltgxtxfkpckxjxhrgkx.supabase.co";
 const SUPABASE_KEY="sb_publishable_gCjjPAN5d0CdxbtbGQv_RA_AN3GvYfN";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+window.db=db;
 const $=id=>document.getElementById(id);
 const loginCard=$("loginCard"),app=$("app");
 function message(id,text,isError=false){const el=$(id);el.textContent=text;el.classList.remove("hidden","error");if(isError)el.classList.add("error")}
